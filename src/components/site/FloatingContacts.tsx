@@ -1,0 +1,30 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUp, Headphones, MessageCircle, Send } from "lucide-react";
+
+export function FloatingContacts() {
+  return (
+    <div className="fixed bottom-24 right-3 z-30 flex flex-col gap-2 lg:bottom-6">
+      {[
+        { icon: MessageCircle, label: "WhatsApp", cls: "bg-success" },
+        { icon: Send, label: "Telegram", cls: "bg-info" },
+        { icon: Headphones, label: "Customer service", cls: "bg-gradient-primary" },
+      ].map((b) => (
+        <Link
+          key={b.label}
+          to="/support"
+          aria-label={b.label}
+          className={`flex size-11 items-center justify-center rounded-full text-primary-foreground shadow-card ${b.cls}`}
+        >
+          <b.icon className="size-5" />
+        </Link>
+      ))}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        className="flex size-11 items-center justify-center rounded-full bg-surface-2 text-primary shadow-card"
+      >
+        <ArrowUp className="size-5" />
+      </button>
+    </div>
+  );
+}

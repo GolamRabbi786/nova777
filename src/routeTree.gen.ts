@@ -10,33 +10,232 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BetHistoryRouteImport } from './routes/bet-history'
+import { Route as DepositRouteImport } from './routes/deposit'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as InviteRouteImport } from './routes/invite'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PromotionRouteImport } from './routes/promotion'
+import { Route as RewardsRouteImport } from './routes/rewards'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TransactionsRouteImport } from './routes/transactions'
+import { Route as VipRouteImport } from './routes/vip'
+import { Route as WithdrawalRouteImport } from './routes/withdrawal'
+import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetHistoryRoute = BetHistoryRouteImport.update({
+  id: '/bet-history',
+  path: '/bet-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepositRoute = DepositRouteImport.update({
+  id: '/deposit',
+  path: '/deposit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteRoute = InviteRouteImport.update({
+  id: '/invite',
+  path: '/invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromotionRoute = PromotionRouteImport.update({
+  id: '/promotion',
+  path: '/promotion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsRoute = TransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VipRoute = VipRouteImport.update({
+  id: '/vip',
+  path: '/vip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WithdrawalRoute = WithdrawalRouteImport.update({
+  id: '/withdrawal',
+  path: '/withdrawal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayGameIdRoute = PlayGameIdRouteImport.update({
+  id: '/play/$gameId',
+  path: '/play/$gameId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/bet-history': typeof BetHistoryRoute
+  '/deposit': typeof DepositRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/profile': typeof ProfileRoute
+  '/promotion': typeof PromotionRoute
+  '/rewards': typeof RewardsRoute
+  '/security': typeof SecurityRoute
+  '/support': typeof SupportRoute
+  '/transactions': typeof TransactionsRoute
+  '/vip': typeof VipRoute
+  '/withdrawal': typeof WithdrawalRoute
+  '/play/$gameId': typeof PlayGameIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/bet-history': typeof BetHistoryRoute
+  '/deposit': typeof DepositRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/profile': typeof ProfileRoute
+  '/promotion': typeof PromotionRoute
+  '/rewards': typeof RewardsRoute
+  '/security': typeof SecurityRoute
+  '/support': typeof SupportRoute
+  '/transactions': typeof TransactionsRoute
+  '/vip': typeof VipRoute
+  '/withdrawal': typeof WithdrawalRoute
+  '/play/$gameId': typeof PlayGameIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/admin': typeof AdminRoute
+  '/bet-history': typeof BetHistoryRoute
+  '/deposit': typeof DepositRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/profile': typeof ProfileRoute
+  '/promotion': typeof PromotionRoute
+  '/rewards': typeof RewardsRoute
+  '/security': typeof SecurityRoute
+  '/support': typeof SupportRoute
+  '/transactions': typeof TransactionsRoute
+  '/vip': typeof VipRoute
+  '/withdrawal': typeof WithdrawalRoute
+  '/play/$gameId': typeof PlayGameIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/admin'
+    | '/bet-history'
+    | '/deposit'
+    | '/games'
+    | '/invite'
+    | '/profile'
+    | '/promotion'
+    | '/rewards'
+    | '/security'
+    | '/support'
+    | '/transactions'
+    | '/vip'
+    | '/withdrawal'
+    | '/play/$gameId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/admin'
+    | '/bet-history'
+    | '/deposit'
+    | '/games'
+    | '/invite'
+    | '/profile'
+    | '/promotion'
+    | '/rewards'
+    | '/security'
+    | '/support'
+    | '/transactions'
+    | '/vip'
+    | '/withdrawal'
+    | '/play/$gameId'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/admin'
+    | '/bet-history'
+    | '/deposit'
+    | '/games'
+    | '/invite'
+    | '/profile'
+    | '/promotion'
+    | '/rewards'
+    | '/security'
+    | '/support'
+    | '/transactions'
+    | '/vip'
+    | '/withdrawal'
+    | '/play/$gameId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  AdminRoute: typeof AdminRoute
+  BetHistoryRoute: typeof BetHistoryRoute
+  DepositRoute: typeof DepositRoute
+  GamesRoute: typeof GamesRoute
+  InviteRoute: typeof InviteRoute
+  ProfileRoute: typeof ProfileRoute
+  PromotionRoute: typeof PromotionRoute
+  RewardsRoute: typeof RewardsRoute
+  SecurityRoute: typeof SecurityRoute
+  SupportRoute: typeof SupportRoute
+  TransactionsRoute: typeof TransactionsRoute
+  VipRoute: typeof VipRoute
+  WithdrawalRoute: typeof WithdrawalRoute
+  PlayGameIdRoute: typeof PlayGameIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +247,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bet-history': {
+      id: '/bet-history'
+      path: '/bet-history'
+      fullPath: '/bet-history'
+      preLoaderRoute: typeof BetHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deposit': {
+      id: '/deposit'
+      path: '/deposit'
+      fullPath: '/deposit'
+      preLoaderRoute: typeof DepositRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite': {
+      id: '/invite'
+      path: '/invite'
+      fullPath: '/invite'
+      preLoaderRoute: typeof InviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promotion': {
+      id: '/promotion'
+      path: '/promotion'
+      fullPath: '/promotion'
+      preLoaderRoute: typeof PromotionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions': {
+      id: '/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof TransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vip': {
+      id: '/vip'
+      path: '/vip'
+      fullPath: '/vip'
+      preLoaderRoute: typeof VipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/withdrawal': {
+      id: '/withdrawal'
+      path: '/withdrawal'
+      fullPath: '/withdrawal'
+      preLoaderRoute: typeof WithdrawalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play/$gameId': {
+      id: '/play/$gameId'
+      path: '/play/$gameId'
+      fullPath: '/play/$gameId'
+      preLoaderRoute: typeof PlayGameIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  AdminRoute: AdminRoute,
+  BetHistoryRoute: BetHistoryRoute,
+  DepositRoute: DepositRoute,
+  GamesRoute: GamesRoute,
+  InviteRoute: InviteRoute,
+  ProfileRoute: ProfileRoute,
+  PromotionRoute: PromotionRoute,
+  RewardsRoute: RewardsRoute,
+  SecurityRoute: SecurityRoute,
+  SupportRoute: SupportRoute,
+  TransactionsRoute: TransactionsRoute,
+  VipRoute: VipRoute,
+  WithdrawalRoute: WithdrawalRoute,
+  PlayGameIdRoute: PlayGameIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Game catalog and launches go through `src/lib/bigbang.server.ts` (server only, `BIGBANG_API_KEY`); browser code calls `src/lib/games.functions.ts`. Why: the API key doubles as the wallet HMAC secret and must never reach the browser.
+- Games always launch in BigBang demo mode (`demo: true`); the site wallet is virtual coins only. Why: no real-money flow exists and none should be added implicitly.
+- Coin balance changes only through security-definer RPCs (`claim_free_coins`, `daily_checkin`, `redeem_promo`); players have column-limited UPDATE on `profiles`. Why: prevents players editing their own balance.
+- Login is phone + password; the phone maps to a synthetic email via `phoneToEmail` in `src/lib/brand.ts` (auto-confirm is on). Why: auth requires an email and no SMS provider is set up.
+- Member pages use `MemberLayout` (light `.theme-member` tokens); lobby pages use `AppShell` (dark). Why: keeps the two visual themes in tokens, not per-component colors.
+- Site name lives only in `BRAND` in `src/lib/brand.ts`.
