@@ -15,6 +15,13 @@
       "when": 1795061555298,
       "tag": "0001_invite_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795233964612,
+      "tag": "0002_admin_panel",
+      "breakpoints": true
     }
   ]
 }

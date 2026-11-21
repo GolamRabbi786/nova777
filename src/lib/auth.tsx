@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session, User } from "@supabase/supabase-js";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -68,6 +69,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return data;
     },
   });
+
+  // Blocked players are signed out right away.
+  const blocked = profileQuery.data?.is_blocked;
+  useEffect(() => {
+    if (!blocked) return;
+    toast.error("Your account has been blocked. Please contact support.");
+    void supabase.auth.signOut().then(() => qc.clear());
+  }, [blocked, qc]);
 
   const refreshProfile = useCallback(async () => {
     await qc.invalidateQueries({ queryKey: profileKey(uid) });

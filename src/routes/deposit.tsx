@@ -15,8 +15,9 @@ import { MemberLayout, SectionTitle } from "@/components/site/MemberLayout";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { BRAND, COIN_LIMITS, QUICK_AMOUNTS, formatCoins } from "@/lib/brand";
+import { BRAND, QUICK_AMOUNTS, formatCoins } from "@/lib/brand";
 import { rpcErrorMessage } from "@/lib/history";
+import { useSiteSettings } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/deposit")({
@@ -51,10 +52,10 @@ const methods = [
   },
 ];
 
-const channels = [
-  { key: "a", label: "Instant Coins", limit: [100, 25000] as const },
-  { key: "b", label: "Quick Coins", limit: [100, 10000] as const },
-  { key: "c", label: "Lucky Coins", limit: [100, 25000] as const },
+const channelDefs = [
+  { key: "a", label: "Instant Coins", cap: Infinity },
+  { key: "b", label: "Quick Coins", cap: 10000 },
+  { key: "c", label: "Lucky Coins", cap: Infinity },
 ];
 
 function DepositPage() {
@@ -63,6 +64,13 @@ function DepositPage() {
   const [channel, setChannel] = useState("a");
   const [amount, setAmount] = useState("");
   const [busy, setBusy] = useState(false);
+  const settings = useSiteSettings();
+  const min = Number(settings.topup_min);
+  const max = Number(settings.topup_max);
+  const channels = channelDefs.map((c) => ({
+    ...c,
+    limit: [min, Math.max(min, Math.min(max, c.cap))] as const,
+  }));
   const ch = channels.find((c) => c.key === channel) ?? channels[0]!;
   const n = Number(amount || 0);
   const valid = Number.isFinite(n) && n >= ch.limit[0] && n <= ch.limit[1];
@@ -220,7 +228,7 @@ function DepositPage() {
             {busy ? "Adding coins…" : "Confirm Deposit"}
           </Button>
           <p className="mt-1 text-center text-[11px] text-muted-foreground">
-            Range per top-up: {COIN_LIMITS.min} – {COIN_LIMITS.max.toLocaleString()} coins
+            Range per top-up: {min.toLocaleString()} – {max.toLocaleString()} coins
           </p>
         </div>
       </div>

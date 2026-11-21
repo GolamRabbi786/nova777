@@ -20,6 +20,7 @@ import { useFavorites } from "@/lib/favorites";
 import { useAuth } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { useSiteSettings } from "@/lib/site-settings";
 import type { GameQuery } from "@/lib/game-types";
 
 export const Route = createFileRoute("/")({
@@ -52,8 +53,6 @@ const tabs: Tab[] = [
   { key: "crash", label: "Crash", icon: Rocket, query: { gameType: "crash" } },
 ];
 
-const notice =
-  "🎉 স্বাগতম! রেজিস্টার করলেই ১,০০০ ফ্রি কয়েন • প্রতিদিন সাইন ইন করে বোনাস নিন • বন্ধুদের ইনভাইট করে VIP লেভেল বাড়ান • All coins are virtual and free to play 🎰";
 
 function Index() {
   const [tab, setTab] = useState("home");
@@ -62,6 +61,7 @@ function Index() {
   const { favorites } = useFavorites();
   const { user, openAuth } = useAuth();
   const active = tabs.find((t) => t.key === tab);
+  const { notice } = useSiteSettings();
 
   return (
     <AppShell>

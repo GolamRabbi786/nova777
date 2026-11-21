@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { BRAND, formatCoins } from "@/lib/brand";
 import { rpcErrorMessage } from "@/lib/history";
+import { useSiteSettings } from "@/lib/site-settings";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/rewards")({
@@ -69,6 +70,7 @@ function RewardsPage() {
   const { profile, refreshProfile } = useAuth();
   const qc = useQueryClient();
   const [promoOpen, setPromoOpen] = useState(false);
+  const base = Number(useSiteSettings().checkin_base);
   const [checkinOpen, setCheckinOpen] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -144,7 +146,7 @@ function RewardsPage() {
         <DialogContent className="theme-member max-w-sm bg-card text-card-foreground">
           <DialogTitle>Daily Sign-in</DialogTitle>
           <DialogDescription>
-            Sign in every day to grow your streak. Day 7 gives 350 coins.
+            Sign in every day to grow your streak. Day 7 gives {formatCoins(base * 7)} coins.
           </DialogDescription>
           <div className="grid grid-cols-7 gap-1.5">
             {Array.from({ length: 7 }).map((_, i) => {
@@ -161,7 +163,7 @@ function RewardsPage() {
                   )}
                 >
                   <span>Day {day}</span>
-                  <span className="font-bold">+{day * 50}</span>
+                  <span className="font-bold">+{day * base}</span>
                 </div>
               );
             })}

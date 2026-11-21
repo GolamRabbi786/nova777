@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { useLang } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
+import { parseGameKey } from "@/lib/game-types";
 
 export const Route = createFileRoute("/play/$gameId")({
   head: () => ({
@@ -45,8 +46,8 @@ function PlayPage() {
       setState({ loading: false, error: "Please log in to play." });
       return;
     }
-    const id = Number(gameId);
-    if (!Number.isInteger(id) || id <= 0) {
+    const id = gameId;
+    if (!parseGameKey(id)) {
       setState({ loading: false, error: "Game not found." });
       return;
     }

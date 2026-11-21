@@ -13,7 +13,7 @@ export function GameCard({ game, className }: { game: Game; className?: string }
 
   function open() {
     if (!user) return openAuth("login");
-    navigate({ to: "/play/$gameId", params: { gameId: String(game.id) } });
+    navigate({ to: "/play/$gameId", params: { gameId: game.id } });
   }
 
   return (

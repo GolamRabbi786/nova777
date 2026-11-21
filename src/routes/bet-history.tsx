@@ -86,7 +86,7 @@ function BetHistoryPage() {
             <li key={r.id}>
               <Link
                 to="/play/$gameId"
-                params={{ gameId: String(r.game_id) }}
+                params={{ gameId: r.game_key ?? String(r.game_id) }}
                 className="flex items-center gap-3 px-4 py-3"
               >
                 {r.thumbnail ? (

@@ -5,7 +5,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { BRAND, isValidPhone, phoneToEmail } from "@/lib/brand";
+import { BRAND, formatCoins, isValidPhone, phoneToEmail } from "@/lib/brand";
+import { useSiteSettings } from "@/lib/site-settings";
 import banner from "@/assets/banner-2.jpg.asset.json";
 
 function Field({
@@ -58,6 +59,7 @@ export function AuthDialog() {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const isRegister = authMode === "register";
+  const bonus = formatCoins(useSiteSettings().welcome_bonus).replace(/\.00$/, "");
 
   useEffect(() => {
     if (!authOpen) {
@@ -97,7 +99,7 @@ export function AuthDialog() {
           options: { data: { phone: p, invite } },
         });
         if (error) throw error;
-        toast.success("Account created! 1,000 welcome coins added.");
+        toast.success(`Account created! ${bonus} welcome coins added.`);
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: phoneToEmail(p),
@@ -199,7 +201,7 @@ export function AuthDialog() {
             </p>
             {isRegister && (
               <p className="mt-auto rounded-lg bg-muted px-3 py-2 text-center text-xs text-muted-foreground">
-                🎁 New players get <span className="font-semibold text-gold">1,000 free coins</span>
+                🎁 New players get <span className="font-semibold text-gold">{bonus} free coins</span>
               </p>
             )}
           </form>

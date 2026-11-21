@@ -47,7 +47,8 @@ export type Database = {
       favorites: {
         Row: {
           created_at: string
-          game_id: number
+          game_id: number | null
+          game_key: string | null
           game_type: string
           id: string
           provider: string
@@ -57,7 +58,8 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          game_id: number
+          game_id?: number | null
+          game_key?: string | null
           game_type?: string
           id?: string
           provider?: string
@@ -67,20 +69,115 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          game_id?: number
+          game_id?: number | null
+          game_key?: string | null
           game_type?: string
           id?: string
           provider?: string
           thumbnail?: string | null
           title?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      game_apis: {
+        Row: {
+          api_key: string | null
+          auth_name: string
+          auth_type: string
+          base_url: string
+          created_at: string
+          enabled: boolean
+          extra_headers: Json
+          field_id: string
+          field_provider: string
+          field_thumbnail: string
+          field_title: string
+          field_type: string
+          has_key: boolean | null
+          id: string
+          kind: string
+          launch_body: Json | null
+          launch_method: string
+          launch_path: string
+          launch_url_path: string
+          list_body: Json | null
+          list_items_path: string
+          list_method: string
+          list_path: string
+          name: string
+          notes: string | null
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          api_key?: string | null
+          auth_name?: string
+          auth_type?: string
+          base_url?: string
+          created_at?: string
+          enabled?: boolean
+          extra_headers?: Json
+          field_id?: string
+          field_provider?: string
+          field_thumbnail?: string
+          field_title?: string
+          field_type?: string
+          has_key?: boolean | null
+          id?: string
+          kind?: string
+          launch_body?: Json | null
+          launch_method?: string
+          launch_path?: string
+          launch_url_path?: string
+          list_body?: Json | null
+          list_items_path?: string
+          list_method?: string
+          list_path?: string
+          name: string
+          notes?: string | null
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          api_key?: string | null
+          auth_name?: string
+          auth_type?: string
+          base_url?: string
+          created_at?: string
+          enabled?: boolean
+          extra_headers?: Json
+          field_id?: string
+          field_provider?: string
+          field_thumbnail?: string
+          field_title?: string
+          field_type?: string
+          has_key?: boolean | null
+          id?: string
+          kind?: string
+          launch_body?: Json | null
+          launch_method?: string
+          launch_path?: string
+          launch_url_path?: string
+          list_body?: Json | null
+          list_items_path?: string
+          list_method?: string
+          list_path?: string
+          name?: string
+          notes?: string | null
+          slug?: string
+          sort_order?: number
+          updated_at?: string
         }
         Relationships: []
       }
       game_plays: {
         Row: {
           created_at: string
-          game_id: number
+          game_id: number | null
+          game_key: string | null
           game_type: string
           id: string
           provider: string
@@ -90,7 +187,8 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          game_id: number
+          game_id?: number | null
+          game_key?: string | null
           game_type?: string
           id?: string
           provider?: string
@@ -100,7 +198,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          game_id?: number
+          game_id?: number | null
+          game_key?: string | null
           game_type?: string
           id?: string
           provider?: string
@@ -110,8 +209,33 @@ export type Database = {
         }
         Relationships: []
       }
+      game_settings: {
+        Row: {
+          featured: boolean
+          game_key: string
+          hidden: boolean
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          featured?: boolean
+          game_key: string
+          hidden?: boolean
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          featured?: boolean
+          game_key?: string
+          hidden?: boolean
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
+          admin_note: string | null
           checkin_streak: number
           coins: number
           contact_email: string | null
@@ -122,6 +246,7 @@ export type Database = {
           id: string
           invite_code: string
           invited_by: string | null
+          is_blocked: boolean
           last_checkin: string | null
           nickname: string
           phone: string
@@ -131,6 +256,7 @@ export type Database = {
           withdrawer_name: string | null
         }
         Insert: {
+          admin_note?: string | null
           checkin_streak?: number
           coins?: number
           contact_email?: string | null
@@ -141,6 +267,7 @@ export type Database = {
           id: string
           invite_code?: string
           invited_by?: string | null
+          is_blocked?: boolean
           last_checkin?: string | null
           nickname?: string
           phone?: string
@@ -150,6 +277,7 @@ export type Database = {
           withdrawer_name?: string | null
         }
         Update: {
+          admin_note?: string | null
           checkin_streak?: number
           coins?: number
           contact_email?: string | null
@@ -160,6 +288,7 @@ export type Database = {
           id?: string
           invite_code?: string
           invited_by?: string | null
+          is_blocked?: boolean
           last_checkin?: string | null
           nickname?: string
           phone?: string
@@ -167,6 +296,84 @@ export type Database = {
           vip_level?: number
           whatsapp?: string | null
           withdrawer_name?: string | null
+        }
+        Relationships: []
+      }
+      promo_codes: {
+        Row: {
+          active: boolean
+          amount: number
+          code: string
+          created_at: string
+          expires_at: string | null
+          max_uses: number | null
+          uses: number
+        }
+        Insert: {
+          active?: boolean
+          amount: number
+          code: string
+          created_at?: string
+          expires_at?: string | null
+          max_uses?: number | null
+          uses?: number
+        }
+        Update: {
+          active?: boolean
+          amount?: number
+          code?: string
+          created_at?: string
+          expires_at?: string | null
+          max_uses?: number | null
+          uses?: number
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          checkin_base: number
+          facebook_url: string | null
+          id: number
+          maintenance: boolean
+          maintenance_message: string
+          notice: string
+          support_email: string | null
+          telegram_url: string | null
+          topup_max: number
+          topup_min: number
+          updated_at: string
+          welcome_bonus: number
+          whatsapp_url: string | null
+        }
+        Insert: {
+          checkin_base?: number
+          facebook_url?: string | null
+          id?: number
+          maintenance?: boolean
+          maintenance_message?: string
+          notice?: string
+          support_email?: string | null
+          telegram_url?: string | null
+          topup_max?: number
+          topup_min?: number
+          updated_at?: string
+          welcome_bonus?: number
+          whatsapp_url?: string | null
+        }
+        Update: {
+          checkin_base?: number
+          facebook_url?: string | null
+          id?: number
+          maintenance?: boolean
+          maintenance_message?: string
+          notice?: string
+          support_email?: string | null
+          telegram_url?: string | null
+          topup_max?: number
+          topup_min?: number
+          updated_at?: string
+          welcome_bonus?: number
+          whatsapp_url?: string | null
         }
         Relationships: []
       }
@@ -193,6 +400,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_adjust_coins: {
+        Args: { _amount: number; _note: string; _user: string }
+        Returns: number
+      }
+      admin_set_admin: {
+        Args: { _make_admin: boolean; _user: string }
+        Returns: undefined
+      }
+      admin_stats: { Args: never; Returns: Json }
+      admin_update_player: {
+        Args: { _blocked: boolean; _note: string; _user: string; _vip: number }
+        Returns: undefined
+      }
+      admin_user_id_by_email: { Args: { _email: string }; Returns: string }
       claim_free_coins: { Args: { _amount: number }; Returns: number }
       daily_checkin: { Args: never; Returns: Json }
       has_role: {
