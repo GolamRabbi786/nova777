@@ -24,6 +24,12 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as TransactionsRouteImport } from './routes/transactions'
 import { Route as VipRouteImport } from './routes/vip'
 import { Route as WithdrawalRouteImport } from './routes/withdrawal'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminApisRouteImport } from './routes/admin.apis'
+import { Route as AdminCoinsRouteImport } from './routes/admin.coins'
+import { Route as AdminGamesRouteImport } from './routes/admin.games'
+import { Route as AdminPlayersRouteImport } from './routes/admin.players'
+import { Route as AdminPlaysRouteImport } from './routes/admin.plays'
 import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -101,6 +107,36 @@ const WithdrawalRoute = WithdrawalRouteImport.update({
   path: '/withdrawal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminApisRoute = AdminApisRouteImport.update({
+  id: '/apis',
+  path: '/apis',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCoinsRoute = AdminCoinsRouteImport.update({
+  id: '/coins',
+  path: '/coins',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminGamesRoute = AdminGamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlayersRoute = AdminPlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlaysRoute = AdminPlaysRouteImport.update({
+  id: '/plays',
+  path: '/plays',
+  getParentRoute: () => AdminRoute,
+} as any)
 const PlayGameIdRoute = PlayGameIdRouteImport.update({
   id: '/play/$gameId',
   path: '/play/$gameId',
@@ -110,7 +146,7 @@ const PlayGameIdRoute = PlayGameIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
@@ -123,12 +159,17 @@ export interface FileRoutesByFullPath {
   '/transactions': typeof TransactionsRoute
   '/vip': typeof VipRoute
   '/withdrawal': typeof WithdrawalRoute
+  '/admin/apis': typeof AdminApisRoute
+  '/admin/coins': typeof AdminCoinsRoute
+  '/admin/games': typeof AdminGamesRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/plays': typeof AdminPlaysRoute
   '/play/$gameId': typeof PlayGameIdRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
@@ -141,13 +182,19 @@ export interface FileRoutesByTo {
   '/transactions': typeof TransactionsRoute
   '/vip': typeof VipRoute
   '/withdrawal': typeof WithdrawalRoute
+  '/admin/apis': typeof AdminApisRoute
+  '/admin/coins': typeof AdminCoinsRoute
+  '/admin/games': typeof AdminGamesRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/plays': typeof AdminPlaysRoute
   '/play/$gameId': typeof PlayGameIdRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
@@ -160,7 +207,13 @@ export interface FileRoutesById {
   '/transactions': typeof TransactionsRoute
   '/vip': typeof VipRoute
   '/withdrawal': typeof WithdrawalRoute
+  '/admin/apis': typeof AdminApisRoute
+  '/admin/coins': typeof AdminCoinsRoute
+  '/admin/games': typeof AdminGamesRoute
+  '/admin/players': typeof AdminPlayersRoute
+  '/admin/plays': typeof AdminPlaysRoute
   '/play/$gameId': typeof PlayGameIdRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,12 +233,17 @@ export interface FileRouteTypes {
     | '/transactions'
     | '/vip'
     | '/withdrawal'
+    | '/admin/apis'
+    | '/admin/coins'
+    | '/admin/games'
+    | '/admin/players'
+    | '/admin/plays'
     | '/play/$gameId'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account'
-    | '/admin'
     | '/bet-history'
     | '/deposit'
     | '/games'
@@ -198,7 +256,13 @@ export interface FileRouteTypes {
     | '/transactions'
     | '/vip'
     | '/withdrawal'
+    | '/admin/apis'
+    | '/admin/coins'
+    | '/admin/games'
+    | '/admin/players'
+    | '/admin/plays'
     | '/play/$gameId'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -216,13 +280,19 @@ export interface FileRouteTypes {
     | '/transactions'
     | '/vip'
     | '/withdrawal'
+    | '/admin/apis'
+    | '/admin/coins'
+    | '/admin/games'
+    | '/admin/players'
+    | '/admin/plays'
     | '/play/$gameId'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   BetHistoryRoute: typeof BetHistoryRoute
   DepositRoute: typeof DepositRoute
   GamesRoute: typeof GamesRoute
@@ -345,6 +415,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithdrawalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/apis': {
+      id: '/admin/apis'
+      path: '/apis'
+      fullPath: '/admin/apis'
+      preLoaderRoute: typeof AdminApisRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/coins': {
+      id: '/admin/coins'
+      path: '/coins'
+      fullPath: '/admin/coins'
+      preLoaderRoute: typeof AdminCoinsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/games': {
+      id: '/admin/games'
+      path: '/games'
+      fullPath: '/admin/games'
+      preLoaderRoute: typeof AdminGamesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/players': {
+      id: '/admin/players'
+      path: '/players'
+      fullPath: '/admin/players'
+      preLoaderRoute: typeof AdminPlayersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/plays': {
+      id: '/admin/plays'
+      path: '/plays'
+      fullPath: '/admin/plays'
+      preLoaderRoute: typeof AdminPlaysRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/play/$gameId': {
       id: '/play/$gameId'
       path: '/play/$gameId'
@@ -355,10 +467,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminApisRoute: typeof AdminApisRoute
+  AdminCoinsRoute: typeof AdminCoinsRoute
+  AdminGamesRoute: typeof AdminGamesRoute
+  AdminPlayersRoute: typeof AdminPlayersRoute
+  AdminPlaysRoute: typeof AdminPlaysRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminApisRoute: AdminApisRoute,
+  AdminCoinsRoute: AdminCoinsRoute,
+  AdminGamesRoute: AdminGamesRoute,
+  AdminPlayersRoute: AdminPlayersRoute,
+  AdminPlaysRoute: AdminPlaysRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   BetHistoryRoute: BetHistoryRoute,
   DepositRoute: DepositRoute,
   GamesRoute: GamesRoute,

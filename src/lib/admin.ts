@@ -21,3 +21,20 @@ export function useIsAdmin() {
   });
   return { isAdmin: !!q.data, loading: !ready || (!!user && q.isLoading) };
 }
+
+/** Looks up phone numbers for a set of player ids (admins can read every profile). */
+export function usePlayerNames(ids: string[]) {
+  const unique = [...new Set(ids)].sort();
+  return useQuery({
+    queryKey: ["admin-player-names", unique],
+    enabled: unique.length > 0,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, phone, nickname")
+        .in("id", unique);
+      if (error) throw error;
+      return new Map((data ?? []).map((p) => [p.id, p.nickname || p.phone]));
+    },
+  }).data;
+}
