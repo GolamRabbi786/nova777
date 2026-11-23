@@ -9,7 +9,7 @@ import { adminSignIn } from "@/lib/admin.functions";
 import { BRAND } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 
-export function AdminLogin({ signedInAs }: { signedInAs?: string | null }) {
+export function AdminLogin({ signedInAs }: { signedInAs?: string | null | undefined }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -25,8 +25,8 @@ export function AdminLogin({ signedInAs }: { signedInAs?: string | null }) {
     }
     setBusy(true);
     try {
-      const { email } = await signIn({ data: { username: username.trim(), password } });
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const tokens = await signIn({ data: { username: username.trim(), password } });
+      const { error } = await supabase.auth.setSession(tokens);
       if (error) throw error;
       await qc.invalidateQueries();
       toast.success("Welcome to the admin panel");

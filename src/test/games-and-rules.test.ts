@@ -3,17 +3,17 @@ import { filterGames, type Game } from "@/lib/game-types";
 import { COIN_LIMITS, isValidPhone, phoneToEmail } from "@/lib/brand";
 
 const games: Game[] = [
-  { id: 1, title: "Big Bass", provider: "Pragmatic", category: "Pragmatic", thumbnail: null, gameType: "slot" },
-  { id: 2, title: "Aviator", provider: "Spribe", category: "Spribe", thumbnail: null, gameType: "crash" },
-  { id: 3, title: "Roulette", provider: "Iconic21", category: "Iconic21", thumbnail: null, gameType: "live" },
+  { id: "1", title: "Big Bass", provider: "Pragmatic", category: "Pragmatic", thumbnail: null, gameType: "slot" },
+  { id: "2", title: "Aviator", provider: "Spribe", category: "Spribe", thumbnail: null, gameType: "crash" },
+  { id: "3", title: "Roulette", provider: "Iconic21", category: "Iconic21", thumbnail: null, gameType: "live" },
 ];
 
 describe("game filtering", () => {
   it("returns only crash games for the crash tab", () => {
-    expect(filterGames(games, { gameType: "crash" }).items.map((g) => g.id)).toEqual([2]);
+    expect(filterGames(games, { gameType: "crash" }).items.map((g) => g.id)).toEqual(["2"]);
   });
   it("search ignores spaces and case", () => {
-    expect(filterGames(games, { q: "bigbass" }).items.map((g) => g.id)).toEqual([1]);
+    expect(filterGames(games, { q: "bigbass" }).items.map((g) => g.id)).toEqual(["1"]);
   });
 });
 

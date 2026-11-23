@@ -202,7 +202,10 @@ function PlayerDetail({ id, onDone }: { id: string; onDone: () => void }) {
     setBusy(true);
     const { data, error } = await supabase.rpc("admin_adjust_coins", { _user: id, _amount: sign * n, _note: note });
     setBusy(false);
-    if (error) return toast.error(rpcErrorMessage(error));
+    if (error) {
+      toast.error(rpcErrorMessage(error));
+      return;
+    }
     toast.success(`Done. New balance: ${formatCoins(data)}`);
     setAmount("");
     setNote("");
@@ -213,7 +216,10 @@ function PlayerDetail({ id, onDone }: { id: string; onDone: () => void }) {
     setBusy(true);
     const { error } = await supabase.rpc("admin_update_player", { _user: id, _vip: vip, _blocked: blocked, _note: adminNote });
     setBusy(false);
-    if (error) return toast.error(rpcErrorMessage(error));
+    if (error) {
+      toast.error(rpcErrorMessage(error));
+      return;
+    }
     toast.success("Player updated");
     await refresh();
   }
@@ -222,7 +228,10 @@ function PlayerDetail({ id, onDone }: { id: string; onDone: () => void }) {
     setBusy(true);
     const { error } = await supabase.rpc("admin_set_admin", { _user: id, _make_admin: make });
     setBusy(false);
-    if (error) return toast.error(rpcErrorMessage(error));
+    if (error) {
+      toast.error(rpcErrorMessage(error));
+      return;
+    }
     toast.success(make ? "Admin access given" : "Admin access removed");
     await refresh();
   }

@@ -17,7 +17,7 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export function adminEmailFor(username: string): string {
+function adminEmailFor(username: string): string {
   return `${username.trim().toLowerCase()}@admin.nova777.app`;
 }
 
@@ -37,6 +37,10 @@ export const adminSignIn = createServerFn({ method: "POST" })
       await new Promise((r) => setTimeout(r, 600));
       throw new Error("Wrong username or password");
     }
+    // The sign-in account uses a long random server secret as its real password, so the
+    // short admin password never has to pass the auth service's weak-password check.
+    const accountPass = process.env["ADMIN_ACCOUNT_SECRET"] ?? "";
+    if (accountPass.length < 32) throw new Error("Admin login is not set up");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = adminEmailFor(expectedUser);
     const { data: existing, error: lookupErr } = await supabaseAdmin.rpc("admin_user_id_by_email", {
@@ -47,22 +51,46 @@ export const adminSignIn = createServerFn({ method: "POST" })
     if (!id) {
       const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
         email,
-        password: expectedPass,
+        password: accountPass,
         email_confirm: true,
         user_metadata: { phone: expectedUser },
       });
-      if (error || !created.user) throw new Error("Could not create the admin account");
+      if (error || !created.user) {
+        console.error("Admin account create failed:", error?.message);
+        throw new Error("Could not create the admin account");
+      }
       id = created.user.id;
-    } else {
-      const { error } = await supabaseAdmin.auth.admin.updateUserById(id, { password: expectedPass });
-      if (error) throw new Error("Could not update the admin account");
     }
     const { error: roleErr } = await supabaseAdmin
       .from("user_roles")
       .upsert({ user_id: id, role: "admin" }, { onConflict: "user_id,role", ignoreDuplicates: true });
     if (roleErr) throw new Error("Could not grant admin access");
     await supabaseAdmin.from("profiles").update({ nickname: expectedUser }).eq("id", id);
-    return { email };
+
+    const { createClient } = await import("@supabase/supabase-js");
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+    const authClient = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        fetch: (input, init) => {
+          const h = new Headers(init?.headers);
+          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
+          h.set("apikey", key);
+          return fetch(input, { ...init, headers: h });
+        },
+      },
+    });
+    let { data: signed, error: signErr } = await authClient.auth.signInWithPassword({ email, password: accountPass });
+    if (signErr) {
+      // Account existed with an older password: reset it to the server secret and retry once.
+      await supabaseAdmin.auth.admin.updateUserById(id, { password: accountPass });
+      ({ data: signed, error: signErr } = await authClient.auth.signInWithPassword({ email, password: accountPass }));
+    }
+    if (signErr || !signed.session) {
+      console.error("Admin sign-in failed:", signErr?.message);
+      throw new Error("Could not sign in the admin account");
+    }
+    return { access_token: signed.session.access_token, refresh_token: signed.session.refresh_token };
   });
 
 // ---------- Game APIs ----------
@@ -116,7 +144,14 @@ export const adminListApis = createServerFn({ method: "GET" })
 
 export const adminSaveApi = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: ApiInput) => apiSchema.parse(d))
+  .inputValidator((d: ApiInput) => {
+    const r = apiSchema.safeParse(d);
+    if (!r.success) {
+      const i = r.error.issues[0];
+      throw new Error(`${i?.path.join(".") || "Form"}: ${i?.message ?? "invalid"}`);
+    }
+    return r.data;
+  })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { id, api_key, clear_key, ...rest } = data;
@@ -187,7 +222,12 @@ export const adminRefreshCatalog = createServerFn({ method: "POST" })
 
 export const adminListGames = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { q?: string; source?: string; filter?: "all" | "hidden" | "featured"; offset?: number }) =>
+  .inputValidator((d: {
+    q?: string | undefined;
+    source?: string | undefined;
+    filter?: "all" | "hidden" | "featured" | undefined;
+    offset?: number | undefined;
+  }) =>
     z
       .object({
         q: z.string().max(80).optional(),

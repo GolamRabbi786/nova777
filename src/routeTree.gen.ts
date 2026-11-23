@@ -30,6 +30,8 @@ import { Route as AdminCoinsRouteImport } from './routes/admin.coins'
 import { Route as AdminGamesRouteImport } from './routes/admin.games'
 import { Route as AdminPlayersRouteImport } from './routes/admin.players'
 import { Route as AdminPlaysRouteImport } from './routes/admin.plays'
+import { Route as AdminPromosRouteImport } from './routes/admin.promos'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -137,6 +139,16 @@ const AdminPlaysRoute = AdminPlaysRouteImport.update({
   path: '/plays',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPromosRoute = AdminPromosRouteImport.update({
+  id: '/promos',
+  path: '/promos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
 const PlayGameIdRoute = PlayGameIdRouteImport.update({
   id: '/play/$gameId',
   path: '/play/$gameId',
@@ -164,6 +176,8 @@ export interface FileRoutesByFullPath {
   '/admin/games': typeof AdminGamesRoute
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
+  '/admin/promos': typeof AdminPromosRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -187,6 +201,8 @@ export interface FileRoutesByTo {
   '/admin/games': typeof AdminGamesRoute
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
+  '/admin/promos': typeof AdminPromosRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -212,6 +228,8 @@ export interface FileRoutesById {
   '/admin/games': typeof AdminGamesRoute
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
+  '/admin/promos': typeof AdminPromosRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -238,6 +256,8 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/players'
     | '/admin/plays'
+    | '/admin/promos'
+    | '/admin/settings'
     | '/play/$gameId'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -261,6 +281,8 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/players'
     | '/admin/plays'
+    | '/admin/promos'
+    | '/admin/settings'
     | '/play/$gameId'
     | '/admin'
   id:
@@ -285,6 +307,8 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/players'
     | '/admin/plays'
+    | '/admin/promos'
+    | '/admin/settings'
     | '/play/$gameId'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -457,6 +481,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPlaysRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/promos': {
+      id: '/admin/promos'
+      path: '/promos'
+      fullPath: '/admin/promos'
+      preLoaderRoute: typeof AdminPromosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/play/$gameId': {
       id: '/play/$gameId'
       path: '/play/$gameId'
@@ -473,6 +511,8 @@ interface AdminRouteChildren {
   AdminGamesRoute: typeof AdminGamesRoute
   AdminPlayersRoute: typeof AdminPlayersRoute
   AdminPlaysRoute: typeof AdminPlaysRoute
+  AdminPromosRoute: typeof AdminPromosRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -482,6 +522,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminGamesRoute: AdminGamesRoute,
   AdminPlayersRoute: AdminPlayersRoute,
   AdminPlaysRoute: AdminPlaysRoute,
+  AdminPromosRoute: AdminPromosRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

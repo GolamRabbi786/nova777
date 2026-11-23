@@ -222,10 +222,10 @@ function ApisPage() {
         subtitle="Connect any game provider. Games from every switched-on API appear in the lobby together."
         actions={
           <>
-            <Button variant="soft" onClick={() => setForm({ ...BLANK, ...TEMPLATES.bigbang })}>
+            <Button variant="soft" onClick={() => setForm({ ...BLANK, ...TEMPLATES["bigbang"] })}>
               <Plus /> BigBang account
             </Button>
-            <Button variant="hero" onClick={() => setForm({ ...BLANK, ...TEMPLATES.custom })}>
+            <Button variant="hero" onClick={() => setForm({ ...BLANK, ...TEMPLATES["custom"] })}>
               <Plus /> Add custom API
             </Button>
           </>

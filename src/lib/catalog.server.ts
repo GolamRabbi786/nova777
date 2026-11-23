@@ -102,17 +102,22 @@ async function customRequest(
   return json;
 }
 
+/** Empty field name = "not provided", never the whole item. */
+const field = (item: unknown, path: string) => (path.trim() ? getPath(item, path) : undefined);
+
 function mapCustomGames(row: ApiRow, data: unknown): Game[] {
   const items = getPath(data, row.list_items_path);
   if (!Array.isArray(items))
     throw new GameApiError(422, `No game list found at "${row.list_items_path || "(top level)"}" in the response`);
   const games: Game[] = [];
   items.forEach((item, i) => {
-    const rawId = getPath(item, row.field_id);
-    const title = getPath(item, row.field_title);
-    if (rawId == null || rawId === "" || typeof title !== "string" || !title) return;
-    const thumb = getPath(item, row.field_thumbnail);
-    const provider = String(getPath(item, row.field_provider) ?? row.name) || row.name;
+    const rawId = field(item, row.field_id);
+    const title = field(item, row.field_title);
+    if ((typeof rawId !== "string" && typeof rawId !== "number") || rawId === "" || typeof title !== "string" || !title) return;
+    const thumb = field(item, row.field_thumbnail);
+    const rawProvider = field(item, row.field_provider);
+    const provider =
+      typeof rawProvider === "string" || typeof rawProvider === "number" ? String(rawProvider) || row.name : row.name;
     const idStr = String(rawId);
     games.push({
       id: `${row.slug}:${idStr}`,
@@ -120,7 +125,7 @@ function mapCustomGames(row: ApiRow, data: unknown): Game[] {
       provider,
       category: provider,
       thumbnail: typeof thumb === "string" && thumb ? thumb : null,
-      gameType: toGameType(getPath(item, row.field_type)),
+      gameType: toGameType(field(item, row.field_type)),
       source: row.slug,
       seq: /^\d+$/.test(idStr) ? Number(idStr) : items.length - i,
     });

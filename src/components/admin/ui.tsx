@@ -9,8 +9,8 @@ export function PageHeader({
   actions,
 }: {
   title: string;
-  subtitle?: string;
-  actions?: ReactNode;
+  subtitle?: string | undefined;
+  actions?: ReactNode | undefined;
 }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -29,10 +29,10 @@ export function Panel({
   children,
   className,
 }: {
-  title?: string;
-  right?: ReactNode;
+  title?: string | undefined;
+  right?: ReactNode | undefined;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 }) {
   return (
     <section className={cn("rounded-2xl border border-border bg-card p-4 shadow-card md:p-5", className)}>
@@ -61,9 +61,9 @@ export function StatCard({
 }: {
   label: string;
   value: ReactNode;
-  hint?: string;
+  hint?: string | undefined;
   icon: ReactNode;
-  tone?: "primary" | "success" | "info" | "red";
+  tone?: undefined | "primary" | "success" | "info" | "red";
 }) {
   const toneCls = {
     primary: "bg-gradient-primary",
@@ -97,7 +97,7 @@ export function Badge({
   tone = "muted",
 }: {
   children: ReactNode;
-  tone?: "muted" | "success" | "red" | "gold" | "info";
+  tone?: undefined | "muted" | "success" | "red" | "gold" | "info";
 }) {
   const cls = {
     muted: "bg-muted text-muted-foreground",
@@ -117,7 +117,7 @@ export function Empty({ text }: { text: string }) {
   return <p className="py-10 text-center text-sm text-muted-foreground">{text}</p>;
 }
 
-export function FieldLabel({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+export function FieldLabel({ label, hint, children }: { label: string; hint?: string | undefined; children: ReactNode }) {
   return (
     <label className="block space-y-1.5">
       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
