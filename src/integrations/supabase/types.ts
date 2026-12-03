@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      coin_requests: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          created_at: string
+          id: string
+          note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coin_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       coin_transactions: {
         Row: {
           amount: number
@@ -24,6 +69,7 @@ export type Database = {
           note: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after: number
@@ -56,6 +102,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id?: number | null
@@ -88,7 +135,7 @@ export type Database = {
           base_url: string
           created_at: string
           enabled: boolean
-          extra_headers: Json
+          extra_headers: NonNullable<Json>
           field_id: string
           field_provider: string
           field_thumbnail: string
@@ -111,6 +158,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_key?: string | null
           auth_name?: string
@@ -118,13 +166,13 @@ export type Database = {
           base_url?: string
           created_at?: string
           enabled?: boolean
-          extra_headers?: Json
+          extra_headers?: NonNullable<Json>
           field_id?: string
           field_provider?: string
           field_thumbnail?: string
           field_title?: string
           field_type?: string
-          has_key?: boolean | null
+          has_key?: never
           id?: string
           kind?: string
           launch_body?: Json | null
@@ -148,13 +196,13 @@ export type Database = {
           base_url?: string
           created_at?: string
           enabled?: boolean
-          extra_headers?: Json
+          extra_headers?: NonNullable<Json>
           field_id?: string
           field_provider?: string
           field_thumbnail?: string
           field_title?: string
           field_type?: string
-          has_key?: boolean | null
+          has_key?: never
           id?: string
           kind?: string
           launch_body?: Json | null
@@ -185,6 +233,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id?: number | null
@@ -217,6 +266,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           featured?: boolean
           game_key: string
@@ -255,6 +305,7 @@ export type Database = {
           whatsapp: string | null
           withdrawer_name: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           checkin_streak?: number
@@ -309,6 +360,7 @@ export type Database = {
           max_uses: number | null
           uses: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           amount: number
@@ -345,6 +397,7 @@ export type Database = {
           welcome_bonus: number
           whatsapp_url: string | null
         }
+        ComputedFields: never
         Insert: {
           checkin_base?: number
           facebook_url?: string | null
@@ -383,6 +436,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -404,18 +458,22 @@ export type Database = {
         Args: { _amount: number; _note: string; _user: string }
         Returns: number
       }
+      admin_review_coin_request: {
+        Args: { _approve: boolean; _note?: string; _request: string }
+        Returns: number
+      }
       admin_set_admin: {
         Args: { _make_admin: boolean; _user: string }
         Returns: undefined
       }
-      admin_stats: { Args: never; Returns: Json }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_update_player: {
         Args: { _blocked: boolean; _note: string; _user: string; _vip: number }
         Returns: undefined
       }
       admin_user_id_by_email: { Args: { _email: string }; Returns: string }
       claim_free_coins: { Args: { _amount: number }; Returns: number }
-      daily_checkin: { Args: never; Returns: Json }
+      daily_checkin: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -423,8 +481,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_invite_count: { Args: never; Returns: number }
+      my_invite_count: { Args: Record<PropertyKey, never>; Returns: number }
       redeem_promo: { Args: { _code: string }; Returns: number }
+      request_virtual_coins: {
+        Args: { _amount: number; _note?: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

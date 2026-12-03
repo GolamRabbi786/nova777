@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BetHistoryRouteImport } from './routes/bet-history'
+import { Route as CoinRequestsRouteImport } from './routes/coin-requests'
 import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as InstallRouteImport } from './routes/install'
@@ -32,6 +33,7 @@ import { Route as AdminGamesRouteImport } from './routes/admin.games'
 import { Route as AdminPlayersRouteImport } from './routes/admin.players'
 import { Route as AdminPlaysRouteImport } from './routes/admin.plays'
 import { Route as AdminPromosRouteImport } from './routes/admin.promos'
+import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
 
@@ -53,6 +55,11 @@ const AdminRoute = AdminRouteImport.update({
 const BetHistoryRoute = BetHistoryRouteImport.update({
   id: '/bet-history',
   path: '/bet-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoinRequestsRoute = CoinRequestsRouteImport.update({
+  id: '/coin-requests',
+  path: '/coin-requests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DepositRoute = DepositRouteImport.update({
@@ -150,6 +157,11 @@ const AdminPromosRoute = AdminPromosRouteImport.update({
   path: '/promos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -166,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/bet-history': typeof BetHistoryRoute
+  '/coin-requests': typeof CoinRequestsRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
   '/install': typeof InstallRoute
@@ -184,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -192,6 +206,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/bet-history': typeof BetHistoryRoute
+  '/coin-requests': typeof CoinRequestsRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
   '/install': typeof InstallRoute
@@ -210,6 +225,7 @@ export interface FileRoutesByTo {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin': typeof AdminIndexRoute
@@ -220,6 +236,7 @@ export interface FileRoutesById {
   '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/bet-history': typeof BetHistoryRoute
+  '/coin-requests': typeof CoinRequestsRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
   '/install': typeof InstallRoute
@@ -238,6 +255,7 @@ export interface FileRoutesById {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -249,6 +267,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/bet-history'
+    | '/coin-requests'
     | '/deposit'
     | '/games'
     | '/install'
@@ -267,6 +286,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/requests'
     | '/admin/settings'
     | '/play/$gameId'
     | '/admin/'
@@ -275,6 +295,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/bet-history'
+    | '/coin-requests'
     | '/deposit'
     | '/games'
     | '/install'
@@ -293,6 +314,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/requests'
     | '/admin/settings'
     | '/play/$gameId'
     | '/admin'
@@ -302,6 +324,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/bet-history'
+    | '/coin-requests'
     | '/deposit'
     | '/games'
     | '/install'
@@ -320,6 +343,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/requests'
     | '/admin/settings'
     | '/play/$gameId'
     | '/admin/'
@@ -330,6 +354,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRouteWithChildren
   BetHistoryRoute: typeof BetHistoryRoute
+  CoinRequestsRoute: typeof CoinRequestsRoute
   DepositRoute: typeof DepositRoute
   GamesRoute: typeof GamesRoute
   InstallRoute: typeof InstallRoute
@@ -373,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/bet-history'
       fullPath: '/bet-history'
       preLoaderRoute: typeof BetHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coin-requests': {
+      id: '/coin-requests'
+      path: '/coin-requests'
+      fullPath: '/coin-requests'
+      preLoaderRoute: typeof CoinRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deposit': {
@@ -508,6 +540,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPromosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/settings': {
       id: '/admin/settings'
       path: '/settings'
@@ -532,6 +571,7 @@ interface AdminRouteChildren {
   AdminPlayersRoute: typeof AdminPlayersRoute
   AdminPlaysRoute: typeof AdminPlaysRoute
   AdminPromosRoute: typeof AdminPromosRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -543,6 +583,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPlayersRoute: AdminPlayersRoute,
   AdminPlaysRoute: AdminPlaysRoute,
   AdminPromosRoute: AdminPromosRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -554,6 +595,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute: AccountRoute,
   AdminRoute: AdminRouteWithChildren,
   BetHistoryRoute: BetHistoryRoute,
+  CoinRequestsRoute: CoinRequestsRoute,
   DepositRoute: DepositRoute,
   GamesRoute: GamesRoute,
   InstallRoute: InstallRoute,
