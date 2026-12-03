@@ -54,6 +54,9 @@ export function Footer() {
           <Link to="/support" className="hover:text-foreground">
             Help Center
           </Link>
+          <Link to="/install" className="hover:text-foreground">
+            Install App
+          </Link>
           <Link to="/invite" className="hover:text-foreground">
             Invite Friends
           </Link>

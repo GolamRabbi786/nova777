@@ -41,3 +41,4 @@ use the editor.
 - Login is phone + password; the phone maps to a synthetic email via `phoneToEmail` in `src/lib/brand.ts` (auto-confirm is on). Why: auth requires an email and no SMS provider is set up.
 - Member pages use `MemberLayout` (light `.theme-member` tokens); lobby pages use `AppShell` (dark). Why: keeps the two visual themes in tokens, not per-component colors.
 - Site name lives only in `BRAND` in `src/lib/brand.ts`.
+- Phone installation is a manifest-only PWA with no app-shell service worker. Why: home-screen installation was requested, offline mode was not, and this avoids stale preview caches.

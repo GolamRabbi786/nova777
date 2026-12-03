@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BetHistoryRouteImport } from './routes/bet-history'
 import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as InstallRouteImport } from './routes/install'
 import { Route as InviteRouteImport } from './routes/invite'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PromotionRouteImport } from './routes/promotion'
@@ -62,6 +63,11 @@ const DepositRoute = DepositRouteImport.update({
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
   path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallRoute = InstallRouteImport.update({
+  id: '/install',
+  path: '/install',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InviteRoute = InviteRouteImport.update({
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
+  '/install': typeof InstallRoute
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
+  '/install': typeof InstallRoute
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/bet-history': typeof BetHistoryRoute
   '/deposit': typeof DepositRoute
   '/games': typeof GamesRoute
+  '/install': typeof InstallRoute
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/bet-history'
     | '/deposit'
     | '/games'
+    | '/install'
     | '/invite'
     | '/profile'
     | '/promotion'
@@ -267,6 +277,7 @@ export interface FileRouteTypes {
     | '/bet-history'
     | '/deposit'
     | '/games'
+    | '/install'
     | '/invite'
     | '/profile'
     | '/promotion'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/bet-history'
     | '/deposit'
     | '/games'
+    | '/install'
     | '/invite'
     | '/profile'
     | '/promotion'
@@ -320,6 +332,7 @@ export interface RootRouteChildren {
   BetHistoryRoute: typeof BetHistoryRoute
   DepositRoute: typeof DepositRoute
   GamesRoute: typeof GamesRoute
+  InstallRoute: typeof InstallRoute
   InviteRoute: typeof InviteRoute
   ProfileRoute: typeof ProfileRoute
   PromotionRoute: typeof PromotionRoute
@@ -374,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/install': {
+      id: '/install'
+      path: '/install'
+      fullPath: '/install'
+      preLoaderRoute: typeof InstallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invite': {
@@ -536,6 +556,7 @@ const rootRouteChildren: RootRouteChildren = {
   BetHistoryRoute: BetHistoryRoute,
   DepositRoute: DepositRoute,
   GamesRoute: GamesRoute,
+  InstallRoute: InstallRoute,
   InviteRoute: InviteRoute,
   ProfileRoute: ProfileRoute,
   PromotionRoute: PromotionRoute,

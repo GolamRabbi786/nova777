@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Headphones, Smartphone } from "lucide-react";
 import { AppShell } from "@/components/site/AppShell";
 import {
@@ -65,17 +65,20 @@ function SupportPage() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
+        <Link
+          to="/install"
+          className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-border transition hover:ring-primary"
+        >
           <span className="flex size-12 items-center justify-center rounded-full bg-gradient-gold text-background">
             <Smartphone className="size-6" />
           </span>
           <div>
-            <p className="font-semibold">App Download</p>
+            <p className="font-semibold">Install App</p>
             <p className="text-sm text-muted-foreground">
-              On your phone, use “Add to Home Screen” in the browser menu to install {BRAND.name}.
+              Add {BRAND.name} to your Android or iPhone home screen with step-by-step instructions.
             </p>
           </div>
-        </div>
+        </Link>
       </div>
       <Accordion
         type="single"

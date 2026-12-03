@@ -41,7 +41,14 @@ export const Route = createFileRoute("/account")({
 });
 
 type MemberPath =
-  "/rewards" | "/bet-history" | "/transactions" | "/profile" | "/security" | "/invite" | "/support";
+  | "/rewards"
+  | "/bet-history"
+  | "/transactions"
+  | "/profile"
+  | "/security"
+  | "/invite"
+  | "/support"
+  | "/install";
 type Item = {
   label: string;
   icon: typeof Trophy;
@@ -64,7 +71,7 @@ const items: Item[] = [
   { label: "Rebate", icon: Coins, to: "/rewards" },
   { label: "Internal Message", icon: AtSign, to: "/support" },
   { label: "Suggestion", icon: MessageSquareText, to: "/support" },
-  { label: "Download APP", icon: Smartphone, to: "/support" },
+  { label: "Download APP", icon: Smartphone, to: "/install" },
   { label: "Customer Service", icon: Headphones, to: "/support" },
 ];
 
