@@ -9,12 +9,7 @@ import { BRAND, formatCoins } from "@/lib/brand";
 import { usePlayerNames } from "@/lib/admin";
 import { rpcErrorMessage } from "@/lib/history";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   Badge,
   Empty,
@@ -156,9 +151,7 @@ function AdminRequestsPage() {
                   <td className="py-3 pr-3 text-xs text-muted-foreground">
                     {shortDate(request.created_at)}
                   </td>
-                  <td className="py-3 pr-3 font-medium">
-                    {names?.get(request.user_id) ?? "…"}
-                  </td>
+                  <td className="py-3 pr-3 font-medium">{names?.get(request.user_id) ?? "…"}</td>
                   <td className="py-3 pr-3 text-right font-semibold tabular-nums text-gold">
                     {formatCoins(request.amount)}
                   </td>
@@ -228,7 +221,9 @@ function AdminRequestsPage() {
               className={cn(textareaCls, "min-h-20 font-sans text-sm")}
               value={note}
               onChange={(event) => setNote(event.target.value.slice(0, 500))}
-              placeholder={review?.approve ? "Approved virtual coin request" : "Reason for rejection"}
+              placeholder={
+                review?.approve ? "Approved virtual coin request" : "Reason for rejection"
+              }
               maxLength={500}
             />
           </FieldLabel>

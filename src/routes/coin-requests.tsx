@@ -125,7 +125,8 @@ function CoinRequestsPage() {
               <div>
                 <p className="font-semibold">Request waiting for review</p>
                 <p className="text-sm text-muted-foreground">
-                  {formatCoins(pending.amount)} coins · sent {new Date(pending.created_at).toLocaleString()}
+                  {formatCoins(pending.amount)} coins · sent{" "}
+                  {new Date(pending.created_at).toLocaleString()}
                 </p>
               </div>
             </div>
