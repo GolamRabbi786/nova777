@@ -8,3 +8,7 @@
 - [x] Build the player request form and status history.
 - [x] Build admin approve/reject controls and add navigation links.
 - [x] Test request, approval, rejection, permissions, and transaction history.
+- [ ] Add secure virtual coin withdrawal requests with held balances and rejection refunds.
+- [ ] Build the player withdrawal request form and status history.
+- [ ] Build admin withdrawal approve/reject controls and navigation.
+- [ ] Test withdrawal rules, permissions, approvals, rejections, and transaction history.

@@ -90,6 +90,51 @@ export type Database = {
         }
         Relationships: []
       }
+      coin_withdraw_requests: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          created_at: string
+          id: string
+          note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          created_at?: string
+          id?: string
+          note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coin_withdraw_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       favorites: {
         Row: {
           created_at: string
@@ -507,6 +552,10 @@ export type Database = {
         Args: { _approve: boolean; _note?: string; _request: string }
         Returns: number
       }
+      admin_review_coin_withdraw_request: {
+        Args: { _approve: boolean; _note?: string; _request: string }
+        Returns: number
+      }
       admin_set_admin: {
         Args: { _make_admin: boolean; _user: string }
         Returns: undefined
@@ -528,6 +577,10 @@ export type Database = {
       }
       my_invite_count: { Args: Record<PropertyKey, never>; Returns: number }
       redeem_promo: { Args: { _code: string }; Returns: number }
+      request_virtual_coin_withdrawal: {
+        Args: { _amount: number; _note?: string }
+        Returns: string
+      }
       request_virtual_coins: {
         Args: { _amount: number; _note?: string }
         Returns: string
