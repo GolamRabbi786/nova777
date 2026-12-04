@@ -27,10 +27,29 @@ export function useSiteSettings(): SiteSettings {
     queryKey: siteSettingsKey,
     staleTime: 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
+      const { data, error } = await supabase
+        .from("site_settings_public")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },
   });
-  return data ?? DEFAULT_SETTINGS;
+  if (!data) return DEFAULT_SETTINGS;
+  return {
+    id: data.id ?? DEFAULT_SETTINGS.id,
+    notice: data.notice ?? DEFAULT_SETTINGS.notice,
+    whatsapp_url: data.whatsapp_url,
+    telegram_url: data.telegram_url,
+    facebook_url: data.facebook_url,
+    support_email: null,
+    welcome_bonus: data.welcome_bonus ?? DEFAULT_SETTINGS.welcome_bonus,
+    checkin_base: data.checkin_base ?? DEFAULT_SETTINGS.checkin_base,
+    topup_min: data.topup_min ?? DEFAULT_SETTINGS.topup_min,
+    topup_max: data.topup_max ?? DEFAULT_SETTINGS.topup_max,
+    maintenance: data.maintenance ?? DEFAULT_SETTINGS.maintenance,
+    maintenance_message: data.maintenance_message ?? DEFAULT_SETTINGS.maintenance_message,
+    updated_at: data.updated_at ?? DEFAULT_SETTINGS.updated_at,
+  };
 }

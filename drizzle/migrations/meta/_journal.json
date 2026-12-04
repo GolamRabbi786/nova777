@@ -29,6 +29,13 @@
       "when": 1796279119587,
       "tag": "0003_create_virtual_coin_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796350771578,
+      "tag": "0004_restrict_site_settings_email",
+      "breakpoints": true
     }
   ]
 }

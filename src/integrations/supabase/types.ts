@@ -451,7 +451,52 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      site_settings_public: {
+        Row: {
+          checkin_base: number | null
+          facebook_url: string | null
+          id: number | null
+          maintenance: boolean | null
+          maintenance_message: string | null
+          notice: string | null
+          telegram_url: string | null
+          topup_max: number | null
+          topup_min: number | null
+          updated_at: string | null
+          welcome_bonus: number | null
+          whatsapp_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          checkin_base?: number | null
+          facebook_url?: string | null
+          id?: number | null
+          maintenance?: boolean | null
+          maintenance_message?: string | null
+          notice?: string | null
+          telegram_url?: string | null
+          topup_max?: number | null
+          topup_min?: number | null
+          updated_at?: string | null
+          welcome_bonus?: number | null
+          whatsapp_url?: string | null
+        }
+        Update: {
+          checkin_base?: number | null
+          facebook_url?: string | null
+          id?: number | null
+          maintenance?: boolean | null
+          maintenance_message?: string | null
+          notice?: string | null
+          telegram_url?: string | null
+          topup_max?: number | null
+          topup_min?: number | null
+          updated_at?: string | null
+          welcome_bonus?: number | null
+          whatsapp_url?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       admin_adjust_coins: {

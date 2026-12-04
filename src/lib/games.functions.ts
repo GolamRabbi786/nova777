@@ -36,11 +36,17 @@ export const launchGame = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
     const [{ data: profile }, { data: settings }, { data: isAdmin }] = await Promise.all([
       supabase.from("profiles").select("is_blocked").eq("id", userId).maybeSingle(),
-      supabase.from("site_settings").select("maintenance, maintenance_message").eq("id", 1).maybeSingle(),
+      supabase
+        .from("site_settings_public")
+        .select("maintenance, maintenance_message")
+        .eq("id", 1)
+        .maybeSingle(),
       supabase.rpc("has_role", { _user_id: userId, _role: "admin" }),
     ]);
     if (profile?.is_blocked) throw new Error("Your account is blocked. Please contact support.");
-    if (settings?.maintenance && !isAdmin) throw new Error(settings.maintenance_message);
+    if (settings?.maintenance && !isAdmin) {
+      throw new Error(settings.maintenance_message ?? "The site is under maintenance");
+    }
 
     const { launchByKey } = await import("./catalog.server");
     const { GameApiError } = await import("./bigbang.server");
