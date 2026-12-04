@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   AtSign,
+  ClipboardList,
   Coins,
   Dices,
   FileDown,
@@ -48,7 +49,8 @@ type MemberPath =
   | "/security"
   | "/invite"
   | "/support"
-  | "/install";
+  | "/install"
+  | "/coin-requests";
 type Item = {
   label: string;
   icon: typeof Trophy;
@@ -59,6 +61,7 @@ type Item = {
 
 const items: Item[] = [
   { label: "My Rewards", icon: Trophy, to: "/rewards" },
+  { label: "Coin Requests", icon: ClipboardList, to: "/coin-requests" },
   { label: "Bet History", icon: Dices, to: "/bet-history" },
   { label: "Profit And Loss", icon: FileText, to: "/bet-history" },
   { label: "Deposit Record", icon: FileUp, to: "/transactions", search: { tab: "topup" } },

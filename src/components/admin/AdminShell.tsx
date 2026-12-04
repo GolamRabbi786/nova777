@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Cable,
+  ClipboardCheck,
   Coins,
   Gamepad2,
   LayoutDashboard,
@@ -19,6 +20,7 @@ import { cn } from "@/lib/utils";
 export const ADMIN_NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/players", label: "Players", icon: Users },
+  { to: "/admin/requests", label: "Coin Requests", icon: ClipboardCheck },
   { to: "/admin/coins", label: "Coin History", icon: Coins },
   { to: "/admin/plays", label: "Game Plays", icon: History },
   { to: "/admin/games", label: "Games", icon: Gamepad2 },

@@ -159,7 +159,7 @@ export const adminSaveApi = createServerFn({ method: "POST" })
       ...rest,
       list_body: rest.list_body as Json,
       launch_body: rest.launch_body as Json,
-      extra_headers: rest.extra_headers as Json,
+      extra_headers: rest.extra_headers,
       updated_at: new Date().toISOString(),
       ...(clear_key ? { api_key: null } : api_key?.trim() ? { api_key: api_key.trim() } : {}),
     };

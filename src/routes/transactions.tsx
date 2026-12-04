@@ -40,6 +40,7 @@ const kindLabel: Record<string, string> = {
   topup: "Coin top-up",
   checkin: "Daily sign-in",
   promo: "Promo code",
+  request: "Approved coin request",
 };
 
 function TransactionsPage() {

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   CalendarCheck,
+  ClipboardCheck,
   Coins,
   Flame,
   Headphones,
@@ -112,6 +113,21 @@ function DepositPage() {
           <Info className="mt-0.5 size-4 shrink-0" />
           Coins on {BRAND.name} are virtual and free. No real money is ever charged or paid out.
         </div>
+
+        <Link
+          to="/coin-requests"
+          className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-border transition hover:ring-primary"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-tile-green text-primary-foreground">
+            <ClipboardCheck className="size-5" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-semibold">Admin-approved coin request</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">
+              Request virtual coins and track pending, approved or rejected status.
+            </span>
+          </span>
+        </Link>
 
         <section className="rounded-2xl bg-card p-4 shadow-sm">
           <SectionTitle>Deposit Method</SectionTitle>

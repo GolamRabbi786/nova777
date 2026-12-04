@@ -28,6 +28,7 @@ const KINDS = [
   { key: "topup", label: "Top-up" },
   { key: "checkin", label: "Sign-in" },
   { key: "promo", label: "Promo" },
+  { key: "request", label: "Requests" },
   { key: "admin", label: "Admin" },
 ];
 const PAGE = 40;

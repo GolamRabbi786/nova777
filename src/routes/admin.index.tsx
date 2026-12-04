@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Activity, Coins, Gamepad2, UserPlus, Users, UserX } from "lucide-react";
+import { Activity, ClipboardCheck, Coins, Gamepad2, UserPlus, Users, UserX } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BRAND, formatCoins } from "@/lib/brand";
 import { Badge, Empty, PageHeader, Panel, StatCard, shortDate } from "@/components/admin/ui";
@@ -121,6 +121,7 @@ function Dashboard() {
           <div className="grid grid-cols-2 gap-2">
             {[
               { to: "/admin/apis", label: "Connect a game API", icon: Activity },
+              { to: "/admin/requests", label: "Review coin requests", icon: ClipboardCheck },
               { to: "/admin/games", label: "Hide or feature games", icon: Gamepad2 },
               { to: "/admin/promos", label: "Create a promo code", icon: Coins },
               { to: "/admin/settings", label: "Change notice & bonuses", icon: Users },
