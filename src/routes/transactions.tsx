@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { MemberLayout, EmptyState } from "@/components/site/MemberLayout";
+import { isWithdrawalTransaction } from "@/lib/coin-withdrawals";
 import { useCoinHistory } from "@/lib/history";
 import { BRAND, formatCoins } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -15,11 +16,14 @@ export const Route = createFileRoute("/transactions")({
   head: () => ({
     meta: [
       { title: `Transaction History — ${BRAND.name}` },
-      { name: "description", content: "Every coin top-up, bonus and promo code on your account." },
+      {
+        name: "description",
+        content: "Every virtual coin top-up, bonus, withdrawal hold and refund.",
+      },
       { property: "og:title", content: `Transaction History — ${BRAND.name}` },
       {
         property: "og:description",
-        content: "Every coin top-up, bonus and promo code on your account.",
+        content: "Every virtual coin top-up, bonus, withdrawal hold and refund.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -41,6 +45,8 @@ const kindLabel: Record<string, string> = {
   checkin: "Daily sign-in",
   promo: "Promo code",
   request: "Approved coin request",
+  withdraw_request: "Virtual withdrawal hold",
+  withdraw_refund: "Withdrawal refund",
 };
 
 function TransactionsPage() {
@@ -53,8 +59,8 @@ function TransactionsPage() {
       : tab === "topup"
         ? r.kind === "topup"
         : tab === "bonus"
-          ? r.kind !== "topup"
-          : false,
+          ? r.kind !== "topup" && !isWithdrawalTransaction(r.kind)
+          : isWithdrawalTransaction(r.kind),
   );
 
   return (
@@ -76,7 +82,7 @@ function TransactionsPage() {
       {isLoading ? (
         <div className="m-4 h-32 animate-pulse rounded-xl bg-card" />
       ) : rows.length === 0 ? (
-        <EmptyState text={tab === "withdraw" ? "Virtual coins can't be withdrawn" : "No data"} />
+        <EmptyState text="No transactions" />
       ) : (
         <ul className="divide-y divide-border bg-card">
           {rows.map((r) => (
@@ -89,7 +95,12 @@ function TransactionsPage() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-success">+{formatCoins(r.amount)}</p>
+                <p
+                  className={cn("font-semibold", r.amount < 0 ? "text-brand-red" : "text-success")}
+                >
+                  {r.amount > 0 ? "+" : ""}
+                  {formatCoins(r.amount)}
+                </p>
                 <p className="text-xs text-muted-foreground">Bal {formatCoins(r.balance_after)}</p>
               </div>
             </li>

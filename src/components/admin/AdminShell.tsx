@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   Cable,
   ClipboardCheck,
+  Wallet,
   Coins,
   Gamepad2,
   LayoutDashboard,
@@ -21,6 +22,7 @@ export const ADMIN_NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/players", label: "Players", icon: Users },
   { to: "/admin/requests", label: "Coin Requests", icon: ClipboardCheck },
+  { to: "/admin/withdrawals", label: "Withdrawals", icon: Wallet },
   { to: "/admin/coins", label: "Coin History", icon: Coins },
   { to: "/admin/plays", label: "Game Plays", icon: History },
   { to: "/admin/games", label: "Games", icon: Gamepad2 },
@@ -44,7 +46,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </span>
           <div className="leading-tight">
             <p className="font-display text-lg text-gradient-gold">{BRAND.name}</p>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Control room</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              Control room
+            </p>
           </div>
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto p-3">
@@ -77,7 +81,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-topbar/95 px-4 backdrop-blur lg:h-16 lg:px-8">
           <p className="font-display text-lg text-gradient-gold lg:hidden">{BRAND.name} Admin</p>
           <p className="hidden text-sm text-muted-foreground lg:block">
-            Signed in as <span className="font-semibold text-foreground">{profile?.nickname || "Admin"}</span>
+            Signed in as{" "}
+            <span className="font-semibold text-foreground">{profile?.nickname || "Admin"}</span>
           </p>
           <div className="flex items-center gap-2">
             <Link
@@ -101,7 +106,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
               to={n.to}
               activeOptions={{ exact: "exact" in n && n.exact }}
               className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs text-muted-foreground"
-              activeProps={{ className: "!bg-gradient-primary !text-primary-foreground font-semibold" }}
+              activeProps={{
+                className: "!bg-gradient-primary !text-primary-foreground font-semibold",
+              }}
             >
               <n.icon className="size-3.5" />
               {n.label}

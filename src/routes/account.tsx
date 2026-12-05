@@ -50,7 +50,8 @@ type MemberPath =
   | "/invite"
   | "/support"
   | "/install"
-  | "/coin-requests";
+  | "/coin-requests"
+  | "/withdrawal";
 type Item = {
   label: string;
   icon: typeof Trophy;
@@ -65,7 +66,7 @@ const items: Item[] = [
   { label: "Bet History", icon: Dices, to: "/bet-history" },
   { label: "Profit And Loss", icon: FileText, to: "/bet-history" },
   { label: "Deposit Record", icon: FileUp, to: "/transactions", search: { tab: "topup" } },
-  { label: "Withdrawal Record", icon: FileDown, to: "/transactions", search: { tab: "withdraw" } },
+  { label: "Withdrawal Requests", icon: FileDown, to: "/withdrawal" },
   { label: "Transaction History", icon: History, to: "/transactions", search: { tab: "all" } },
   { label: "My Account", icon: UserRound, to: "/profile" },
   { label: "Security Center", icon: ShieldCheck, to: "/security" },

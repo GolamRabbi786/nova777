@@ -34,7 +34,7 @@ use the editor.
 - `game_apis.api_key` is write-only for admins (column-level SELECT grant excludes it); only server code reads it via the service client. Why: keys can be saved from the admin panel without ever being sent back to a browser.
 - Game ids are site-wide keys from `makeGameKey`: bare number for BigBang, `<slug>:<id>` for other APIs; favourites/plays use `game_key` (old `game_id` is deprecated). Why: several APIs can share raw ids, and old BigBang favourites must keep working.
 - Games always launch in BigBang demo mode (`demo: true`); the site wallet is virtual coins only. Why: no real-money flow exists and none should be added implicitly.
-- Coin balance changes only through security-definer RPCs (`claim_free_coins`, `daily_checkin`, `redeem_promo`, `admin_adjust_coins`, `admin_review_coin_request`); players have column-limited UPDATE on `profiles`, and VIP/block/admin changes go through `admin_*` RPCs that check `has_role`. Why: prevents players editing their own balance or status.
+- Coin balance changes only through security-definer RPCs (`claim_free_coins`, `daily_checkin`, `redeem_promo`, `admin_adjust_coins`, `admin_review_coin_request`, `request_virtual_coin_withdrawal`, `admin_review_coin_withdraw_request`); players have column-limited UPDATE on `profiles`, and VIP/block/admin changes go through `admin_*` RPCs that check `has_role`. Why: prevents players editing their own balance or status.
 - Bonus amounts, top-up limits, notice, contact links and maintenance live in the single `site_settings` row, read by the RPCs and `useSiteSettings`. Why: the admin changes them without a code change.
 - Admin login (`adminSignIn`) checks `ADMIN_USERNAME`/`ADMIN_PASSWORD` secrets, then signs in a dedicated auth account whose real password is `ADMIN_ACCOUNT_SECRET`. Why: the auth service rejects short breached passwords, and admin credentials must not live in code.
 - `/admin/*` pages render inside `AdminShell` behind the client gate in `src/routes/admin.tsx`; every admin server function re-checks `has_role` and admin tables use admin RLS policies. Why: the gate is only UX, the server is the real check.
@@ -42,3 +42,5 @@ use the editor.
 - Member pages use `MemberLayout` (light `.theme-member` tokens); lobby pages use `AppShell` (dark). Why: keeps the two visual themes in tokens, not per-component colors.
 - Site name lives only in `BRAND` in `src/lib/brand.ts`.
 - Phone installation is a manifest-only PWA with no app-shell service worker. Why: home-screen installation was requested, offline mode was not, and this avoids stale preview caches.
+
+- Withdrawal requests use `coin_withdraw_requests` and atomic security-definer RPCs; request creation holds the full amount, approval never deducts twice, and rejection refunds once under row locks. Why: prevents concurrent overspending, duplicate review, and unauthorized balance changes.
