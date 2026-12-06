@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { transactionLabels } from "@/lib/history-report";
 import { BRAND, formatCoins } from "@/lib/brand";
 import { usePlayerNames } from "@/lib/admin";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,8 @@ const KINDS = [
   { key: "promo", label: "Promo" },
   { key: "request", label: "Requests" },
   { key: "admin", label: "Admin" },
+  { key: "withdraw_request", label: "Withdrawal holds" },
+  { key: "withdraw_refund", label: "Refunds" },
 ];
 const PAGE = 40;
 
@@ -59,7 +62,15 @@ function CoinsPage() {
       <Panel>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {KINDS.map((k) => (
-            <Button key={k.key} size="sm" variant={kind === k.key ? "hero" : "soft"} onClick={() => { setKind(k.key); setPage(0); }}>
+            <Button
+              key={k.key}
+              size="sm"
+              variant={kind === k.key ? "hero" : "soft"}
+              onClick={() => {
+                setKind(k.key);
+                setPage(0);
+              }}
+            >
               {k.label}
             </Button>
           ))}
@@ -79,12 +90,21 @@ function CoinsPage() {
             <tbody className="divide-y divide-border">
               {(q.data?.rows ?? []).map((r) => (
                 <tr key={r.id}>
-                  <td className="py-2 pr-3 text-xs text-muted-foreground">{shortDate(r.created_at)}</td>
+                  <td className="py-2 pr-3 text-xs text-muted-foreground">
+                    {shortDate(r.created_at)}
+                  </td>
                   <td className="py-2 pr-3">{names?.get(r.user_id) ?? "…"}</td>
-                  <td className="py-2 pr-3"><Badge tone={r.kind === "admin" ? "gold" : "info"}>{r.kind}</Badge></td>
+                  <td className="py-2 pr-3">
+                    <Badge tone={r.kind === "admin" ? "gold" : "info"}>
+                      {transactionLabels[r.kind] ?? r.kind}
+                    </Badge>
+                  </td>
                   <td className="max-w-48 truncate py-2 pr-3 text-muted-foreground">{r.note}</td>
-                  <td className={`py-2 pr-3 text-right tabular-nums ${Number(r.amount) >= 0 ? "text-success" : "text-brand-red"}`}>
-                    {Number(r.amount) >= 0 ? "+" : ""}{formatCoins(r.amount)}
+                  <td
+                    className={`py-2 pr-3 text-right tabular-nums ${Number(r.amount) >= 0 ? "text-success" : "text-brand-red"}`}
+                  >
+                    {Number(r.amount) >= 0 ? "+" : ""}
+                    {formatCoins(r.amount)}
                   </td>
                   <td className="py-2 text-right tabular-nums">{formatCoins(r.balance_after)}</td>
                 </tr>

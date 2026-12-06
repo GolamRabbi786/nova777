@@ -189,6 +189,7 @@ function Dashboard() {
               { to: "/admin/apis", label: "Connect a game API", icon: Activity },
               { to: "/admin/requests", label: "Review coin requests", icon: ClipboardCheck },
               { to: "/admin/withdrawals", label: "Review withdrawals", icon: Wallet },
+              { to: "/admin/turnover", label: "Coin turnover report", icon: Coins },
               { to: "/admin/games", label: "Hide or feature games", icon: Gamepad2 },
               { to: "/admin/promos", label: "Create a promo code", icon: Coins },
               { to: "/admin/settings", label: "Change notice & bonuses", icon: Users },

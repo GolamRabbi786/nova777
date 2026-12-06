@@ -12,3 +12,8 @@
 - [x] Build the player withdrawal request form and status history.
 - [x] Build admin withdrawal approve/reject controls and navigation.
 - [x] Test withdrawal rules, permissions, approvals, rejections, and transaction history.
+- [x] Redesign player game history with per-game launch counts and summaries.
+- [x] Redesign deposit/withdraw transaction records with totals.
+- [x] Add admin per-game launch stats and per-player coin turnover page.
+- [x] Test history summaries and admin turnover.
+- [ ] Show actual rounds, wins, losses and wager turnover — blocked: current demo launches provide no verified round/result feed.

@@ -1,18 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BRAND } from "@/lib/brand";
 import { usePlayerNames } from "@/lib/admin";
-import { Badge, Empty, PageHeader, Pager, Panel, shortDate } from "@/components/admin/ui";
-
+import { periodStart, type PlayRow } from "@/lib/history-report";
+import { rpcErrorMessage } from "@/lib/history";
+import { Button } from "@/components/ui/button";
+import { GameHistoryReport } from "@/components/site/GameHistoryReport";
+import { PageHeader } from "@/components/admin/ui";
 export const Route = createFileRoute("/admin/plays")({
   head: () => ({
     meta: [
-      { title: `Game Plays — ${BRAND.name} Admin` },
-      { name: "description", content: "Which games players opened, and when." },
-      { property: "og:title", content: `Game Plays — ${BRAND.name} Admin` },
-      { property: "og:description", content: "Which games players opened, and when." },
+      { title: `Game Activity — ${BRAND.name} Admin` },
+      {
+        name: "description",
+        content: "Per-game player counts, demo launches and activity records.",
+      },
+      { property: "og:title", content: `Game Activity — ${BRAND.name} Admin` },
+      {
+        property: "og:description",
+        content: "Inspect per-game demo activity and player launch history.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -20,51 +30,65 @@ export const Route = createFileRoute("/admin/plays")({
   }),
   component: PlaysPage,
 });
-
-const PAGE = 40;
-
 function PlaysPage() {
-  const [page, setPage] = useState(0);
+  const [days, setDays] = useState(7);
+  const since = useMemo(() => periodStart(days), [days]);
   const q = useQuery({
-    queryKey: ["admin-plays", page],
+    queryKey: ["admin-plays-report", since],
     queryFn: async () => {
-      const { data, error, count } = await supabase
-        .from("game_plays")
-        .select("*", { count: "exact" })
-        .order("created_at", { ascending: false })
-        .range(page * PAGE, page * PAGE + PAGE - 1);
-      if (error) throw error;
-      return { rows: data ?? [], count: count ?? 0 };
+      const rows: PlayRow[] = [];
+      for (let offset = 0; ; offset += 500) {
+        const { data, error } = await supabase
+          .from("game_plays")
+          .select("*")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .range(offset, offset + 499);
+        if (error) throw error;
+        rows.push(...(data ?? []));
+        if (!data || data.length < 500) return rows;
+      }
     },
   });
-  const names = usePlayerNames((q.data?.rows ?? []).map((r) => r.user_id));
-  const pages = Math.max(1, Math.ceil((q.data?.count ?? 0) / PAGE));
-
+  const names = usePlayerNames((q.data ?? []).map((r) => r.user_id));
   return (
     <>
-      <PageHeader title="Game Plays" subtitle={`${q.data?.count ?? 0} games opened`} />
-      <Panel>
-        <ul className="divide-y divide-border">
-          {(q.data?.rows ?? []).map((r) => (
-            <li key={r.id} className="flex items-center gap-3 py-2.5 text-sm">
-              {r.thumbnail ? (
-                <img src={r.thumbnail} alt="" loading="lazy" className="size-10 rounded-lg object-cover" />
-              ) : (
-                <span className="size-10 rounded-lg bg-surface-2" />
-              )}
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{r.title}</span>
-                <span className="text-xs text-muted-foreground">{r.provider}</span>
-              </span>
-              <Badge tone="info">{r.game_type}</Badge>
-              <span className="hidden w-32 truncate sm:block">{names?.get(r.user_id) ?? "…"}</span>
-              <span className="w-24 text-right text-xs text-muted-foreground">{shortDate(r.created_at)}</span>
-            </li>
-          ))}
-        </ul>
-        {q.data && q.data.rows.length === 0 && <Empty text="No games played yet" />}
-        <Pager page={page} pages={pages} setPage={setPage} />
-      </Panel>
+      <PageHeader
+        title="Game activity"
+        subtitle="Per-game demo launch history"
+        actions={
+          <Button
+            variant="soft"
+            size="icon"
+            aria-label="Refresh game activity"
+            onClick={() => void q.refetch()}
+          >
+            <RefreshCw />
+          </Button>
+        }
+      />
+      <div className="mb-5 flex gap-2">
+        {[1, 7, 30].map((d) => (
+          <Button
+            key={d}
+            size="sm"
+            variant={days === d ? "hero" : "soft"}
+            onClick={() => setDays(d)}
+          >
+            {d === 1 ? "Today" : `${d} days`}
+          </Button>
+        ))}
+      </div>
+      {q.isLoading ? (
+        <div className="h-40 animate-pulse bg-muted" />
+      ) : q.error ? (
+        <p role="alert" className="text-brand-red">
+          {rpcErrorMessage(q.error)}
+        </p>
+      ) : (
+        <GameHistoryReport rows={q.data ?? []} admin {...(names ? { names } : {})} />
+      )}
     </>
   );
 }

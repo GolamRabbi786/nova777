@@ -35,6 +35,7 @@ import { Route as AdminPlaysRouteImport } from './routes/admin.plays'
 import { Route as AdminPromosRouteImport } from './routes/admin.promos'
 import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminTurnoverRouteImport } from './routes/admin.turnover'
 import { Route as AdminWithdrawalsRouteImport } from './routes/admin.withdrawals'
 import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
 
@@ -168,6 +169,11 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminTurnoverRoute = AdminTurnoverRouteImport.update({
+  id: '/turnover',
+  path: '/turnover',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminWithdrawalsRoute = AdminWithdrawalsRouteImport.update({
   id: '/withdrawals',
   path: '/withdrawals',
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/admin/promos': typeof AdminPromosRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -234,6 +241,7 @@ export interface FileRoutesByTo {
   '/admin/promos': typeof AdminPromosRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin': typeof AdminIndexRoute
@@ -265,6 +273,7 @@ export interface FileRoutesById {
   '/admin/promos': typeof AdminPromosRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -297,6 +306,7 @@ export interface FileRouteTypes {
     | '/admin/promos'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
     | '/admin/'
@@ -326,6 +336,7 @@ export interface FileRouteTypes {
     | '/admin/promos'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
     | '/admin'
@@ -356,6 +367,7 @@ export interface FileRouteTypes {
     | '/admin/promos'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
     | '/admin/'
@@ -566,6 +578,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/turnover': {
+      id: '/admin/turnover'
+      path: '/turnover'
+      fullPath: '/admin/turnover'
+      preLoaderRoute: typeof AdminTurnoverRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/withdrawals': {
       id: '/admin/withdrawals'
       path: '/withdrawals'
@@ -592,6 +611,7 @@ interface AdminRouteChildren {
   AdminPromosRoute: typeof AdminPromosRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminTurnoverRoute: typeof AdminTurnoverRoute
   AdminWithdrawalsRoute: typeof AdminWithdrawalsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -605,6 +625,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPromosRoute: AdminPromosRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminTurnoverRoute: AdminTurnoverRoute,
   AdminWithdrawalsRoute: AdminWithdrawalsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }

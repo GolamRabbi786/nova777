@@ -44,3 +44,5 @@ use the editor.
 - Phone installation is a manifest-only PWA with no app-shell service worker. Why: home-screen installation was requested, offline mode was not, and this avoids stale preview caches.
 
 - Withdrawal requests use `coin_withdraw_requests` and atomic security-definer RPCs; request creation holds the full amount, approval never deducts twice, and rejection refunds once under row locks. Why: prevents concurrent overspending, duplicate review, and unauthorized balance changes.
+- History reports share `history-report.ts` aggregation and `GameHistoryReport`; game counts are launches, while rounds/wins/losses/wager turnover remain unavailable until a verified provider result feed exists. Why: a demo iframe launch does not report round outcomes and wallet movement is not wager turnover.
+- Date-scoped history queries read every page with stable ordering and owner filters for member reports. Why: reporting totals must not silently stop at a fixed row limit or include other players' activity.

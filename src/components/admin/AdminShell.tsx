@@ -24,6 +24,7 @@ export const ADMIN_NAV = [
   { to: "/admin/requests", label: "Coin Requests", icon: ClipboardCheck },
   { to: "/admin/withdrawals", label: "Withdrawals", icon: Wallet },
   { to: "/admin/coins", label: "Coin History", icon: Coins },
+  { to: "/admin/turnover", label: "Coin Turnover", icon: Wallet },
   { to: "/admin/plays", label: "Game Plays", icon: History },
   { to: "/admin/games", label: "Games", icon: Gamepad2 },
   { to: "/admin/apis", label: "Game APIs", icon: Cable },
