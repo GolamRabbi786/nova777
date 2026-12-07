@@ -218,6 +218,50 @@ export const adminRefreshCatalog = createServerFn({ method: "POST" })
     return { count: all.length };
   });
 
+// ---------- Providers ----------
+
+export const adminListProviders = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    const { getProviders } = await import("./catalog.server");
+    return getProviders({ includeHidden: true });
+  });
+
+const providerSchema = z.object({
+  slug: z.string().trim().min(1).max(80),
+  logo_url: z.string().trim().max(1000).nullable().refine((url) => !url || /^https:\/\//i.test(url), "Logo must use an https:// address"),
+  hidden: z.boolean(),
+  featured: z.boolean(),
+  sort_order: z.number().int().min(-1000).max(1000),
+});
+
+export const adminSaveProvider = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: z.input<typeof providerSchema>) => providerSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const isDefault = !data.logo_url && !data.hidden && !data.featured && data.sort_order === 0;
+    const query = isDefault
+      ? context.supabase.from("provider_settings").delete().eq("provider_slug", data.slug)
+      : context.supabase.from("provider_settings").upsert(
+          {
+            provider_slug: data.slug,
+            logo_url: data.logo_url,
+            hidden: data.hidden,
+            featured: data.featured,
+            sort_order: data.sort_order,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "provider_slug" },
+        );
+    const { error } = await query;
+    if (error) throw new Error(error.message);
+    const { clearCatalogCaches } = await import("./catalog.server");
+    clearCatalogCaches();
+    return { ok: true };
+  });
+
 // ---------- Games ----------
 
 export const adminListGames = createServerFn({ method: "POST" })

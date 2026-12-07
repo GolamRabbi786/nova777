@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { AppShell } from "@/components/site/AppShell";
 import { GameGrid } from "@/components/site/GameGrid";
+import { ProviderLogo } from "@/components/site/ProviderLogo";
 import { listProviders } from "@/lib/games.functions";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -73,7 +74,8 @@ function GamesPage() {
       },
     });
 
-  const providerName = providers?.find((p) => p.slug === search.provider)?.name ?? search.provider;
+  const selectedProvider = providers?.find((p) => p.slug === search.provider);
+  const providerName = selectedProvider?.name ?? search.provider;
   const title = search.q
     ? `Results for “${search.q}”`
     : providerName
@@ -94,6 +96,17 @@ function GamesPage() {
           Back to lobby
         </Link>
       </div>
+
+      {selectedProvider && (
+        <section className="mt-4 flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-card">
+          <ProviderLogo provider={selectedProvider} className="h-20 w-36 shrink-0 bg-surface" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Provider collection</p>
+            <p className="mt-1 text-sm text-muted-foreground">{selectedProvider.games.toLocaleString()} games available</p>
+            <p className="mt-1 text-xs text-muted-foreground">Browse the full collection in demo mode.</p>
+          </div>
+        </section>
+      )}
 
       <form
         className="mt-3 flex h-11 items-center gap-2 rounded-full border border-border bg-surface px-4"
@@ -164,7 +177,7 @@ function GamesPage() {
       <div className="mt-4">
         <GameGrid
           query={{
-            ...(search.section ? { section: search.section } : { section: "hot" as const }),
+            section: search.section ?? (search.provider ? "all" : "hot"),
             ...(search.type ? { gameType: search.type } : {}),
             ...(search.provider ? { provider: search.provider } : {}),
             ...(search.q ? { q: search.q } : {}),

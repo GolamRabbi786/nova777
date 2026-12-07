@@ -89,27 +89,18 @@ function TransactionsPage() {
             </Button>
           ))}
         </div>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-4 border-y border-border py-4">
-          <div>
-            <p className="text-xs text-muted-foreground">Coins in</p>
-            <p className="mt-1 break-all text-xl font-bold text-success">
-              +{formatCoins(totals.credited)}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">Coins out / held</p>
-            <p className="mt-1 break-all text-xl font-bold text-brand-red">
-              −{formatCoins(totals.debited)}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">Net movement</p>
-            <p className="mt-1 break-all font-semibold">{formatCoins(totals.net)}</p>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">Records</p>
-            <p className="mt-1 font-semibold">{rows.length}</p>
-          </div>
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            { label: "Coins in", value: `+${formatCoins(totals.credited)}`, tone: "text-success" },
+            { label: "Coins out / held", value: `−${formatCoins(totals.debited)}`, tone: "text-brand-red" },
+            { label: "Net movement", value: formatCoins(totals.net), tone: "text-foreground" },
+            { label: "Records", value: rows.length.toLocaleString(), tone: "text-foreground" },
+          ].map((item) => (
+            <div key={item.label} className="rounded-xl border border-border bg-card p-4 shadow-card">
+              <p className="text-xs text-muted-foreground">{item.label}</p>
+              <p className={cn("mt-1 break-all text-xl font-bold tabular-nums", item.tone)}>{item.value}</p>
+            </div>
+          ))}
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
           <Link to="/coin-requests" className="text-info">
@@ -128,12 +119,12 @@ function TransactionsPage() {
         ) : !rows.length ? (
           <EmptyState text="No transactions" />
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="overflow-hidden rounded-xl border border-border bg-card shadow-card divide-y divide-border">
             {rows.map((r) => (
               <li key={r.id}>
                 <Button
                   variant="ghost"
-                  className="h-auto w-full items-start justify-between gap-3 whitespace-normal rounded-none px-0 py-4 text-left"
+                  className="h-auto w-full items-start justify-between gap-3 whitespace-normal rounded-none px-4 py-4 text-left hover:bg-muted/50"
                   onClick={() => setOpen(open === r.id ? null : r.id)}
                   aria-expanded={open === r.id}
                 >
@@ -187,7 +178,7 @@ function TransactionsPage() {
                   </span>
                 </Button>
                 {open === r.id && (
-                  <dl className="mb-4 space-y-2 border-l-2 border-info bg-muted/40 p-3 text-xs">
+                  <dl className="mx-4 mb-4 space-y-2 rounded-lg border-l-2 border-info bg-muted/40 p-3 text-xs">
                     <div>
                       <dt className="text-muted-foreground">Reference</dt>
                       <dd className="mt-1 break-all font-mono">{r.id}</dd>

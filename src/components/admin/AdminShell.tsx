@@ -13,6 +13,7 @@ import {
   TicketPercent,
   Users,
   History,
+  Building2,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
@@ -27,6 +28,7 @@ export const ADMIN_NAV = [
   { to: "/admin/turnover", label: "Coin Turnover", icon: Wallet },
   { to: "/admin/plays", label: "Game Plays", icon: History },
   { to: "/admin/games", label: "Games", icon: Gamepad2 },
+  { to: "/admin/providers", label: "Providers", icon: Building2 },
   { to: "/admin/apis", label: "Game APIs", icon: Cable },
   { to: "/admin/promos", label: "Promo Codes", icon: TicketPercent },
   { to: "/admin/settings", label: "Site Settings", icon: Settings },

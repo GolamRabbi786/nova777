@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Gamepad2, Search, ChevronDown, ChevronUp, Users, Info } from "lucide-react";
+import { Gamepad2, Search, ChevronDown, ChevronUp, Users, Info, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { gameSummaries, type PlayRow } from "@/lib/history-report";
 import { cn } from "@/lib/utils";
@@ -15,30 +15,34 @@ export function GameHistoryReport({
 }) {
   const [search, setSearch] = useState("");
   const [type, setType] = useState("all");
+  const [provider, setProvider] = useState("all");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const providers = useMemo(() => [...new Set(rows.map((row) => row.provider))].sort(), [rows]);
   const filtered = useMemo(
     () =>
       rows.filter(
         (r) =>
           (type === "all" || r.game_type === type) &&
+          (provider === "all" || r.provider === provider) &&
           `${r.title} ${r.provider}`.toLowerCase().includes(search.toLowerCase()),
       ),
-    [rows, type, search],
+    [rows, type, provider, search],
   );
   const games = gameSummaries(filtered);
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-3 gap-3 border-y border-border py-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           { label: "Game launches", value: filtered.length, icon: Gamepad2 },
           { label: "Unique games", value: games.length, icon: Gamepad2 },
+          { label: "Providers", value: new Set(filtered.map((r) => r.provider)).size, icon: Building2 },
           {
             label: admin ? "Players" : "Mode",
             value: admin ? new Set(filtered.map((r) => r.user_id)).size : "Demo",
             icon: Users,
           },
         ].map((item) => (
-          <div key={item.label} className="min-w-0">
+          <div key={item.label} className="min-w-0 rounded-xl border border-border bg-card p-3">
             <item.icon className="mb-2 size-4 text-info" />
             <p className="text-xs text-muted-foreground">{item.label}</p>
             <p className="mt-1 text-xl font-bold tabular-nums">{item.value}</p>
@@ -52,16 +56,22 @@ export function GameHistoryReport({
           by the provider. “—” means unavailable, not zero.
         </p>
       </div>
-      <label className="flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-3">
-        <Search className="size-4 shrink-0 text-muted-foreground" />
-        <input
-          aria-label="Search games"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Game or provider"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none"
-        />
-      </label>
+      <div className="grid gap-2 sm:grid-cols-[1fr_12rem]">
+        <label className="flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 focus-within:border-info">
+          <Search className="size-4 shrink-0 text-muted-foreground" />
+          <input
+            aria-label="Search games"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Game or provider"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none"
+          />
+        </label>
+        <select aria-label="Filter by provider" value={provider} onChange={(event) => setProvider(event.target.value)} className="h-11 rounded-lg border border-border bg-card px-3 text-sm">
+          <option value="all">All providers</option>
+          {providers.map((name) => <option key={name} value={name}>{name}</option>)}
+        </select>
+      </div>
       <div className="flex flex-wrap gap-1">
         {["all", "slot", "live", "crash"].map((t) => (
           <Button
@@ -82,7 +92,7 @@ export function GameHistoryReport({
         {games.map((game) => (
           <article
             key={game.key}
-            className="overflow-hidden rounded-lg border border-border bg-card"
+            className="overflow-hidden rounded-xl border border-border bg-card shadow-card"
           >
             <div className="flex items-center gap-3 p-4">
               {game.thumbnail ? (

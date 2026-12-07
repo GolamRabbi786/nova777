@@ -20,6 +20,7 @@ import { Route as InstallRouteImport } from './routes/install'
 import { Route as InviteRouteImport } from './routes/invite'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PromotionRouteImport } from './routes/promotion'
+import { Route as ProvidersRouteImport } from './routes/providers'
 import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SupportRouteImport } from './routes/support'
@@ -33,6 +34,7 @@ import { Route as AdminGamesRouteImport } from './routes/admin.games'
 import { Route as AdminPlayersRouteImport } from './routes/admin.players'
 import { Route as AdminPlaysRouteImport } from './routes/admin.plays'
 import { Route as AdminPromosRouteImport } from './routes/admin.promos'
+import { Route as AdminProvidersRouteImport } from './routes/admin.providers'
 import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTurnoverRouteImport } from './routes/admin.turnover'
@@ -92,6 +94,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const PromotionRoute = PromotionRouteImport.update({
   id: '/promotion',
   path: '/promotion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProvidersRoute = ProvidersRouteImport.update({
+  id: '/providers',
+  path: '/providers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RewardsRoute = RewardsRouteImport.update({
@@ -159,6 +166,11 @@ const AdminPromosRoute = AdminPromosRouteImport.update({
   path: '/promos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminProvidersRoute = AdminProvidersRouteImport.update({
+  id: '/providers',
+  path: '/providers',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminRequestsRoute = AdminRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
@@ -197,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
+  '/providers': typeof ProvidersRoute
   '/rewards': typeof RewardsRoute
   '/security': typeof SecurityRoute
   '/support': typeof SupportRoute
@@ -209,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/turnover': typeof AdminTurnoverRoute
@@ -227,6 +241,7 @@ export interface FileRoutesByTo {
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
+  '/providers': typeof ProvidersRoute
   '/rewards': typeof RewardsRoute
   '/security': typeof SecurityRoute
   '/support': typeof SupportRoute
@@ -239,6 +254,7 @@ export interface FileRoutesByTo {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/turnover': typeof AdminTurnoverRoute
@@ -259,6 +275,7 @@ export interface FileRoutesById {
   '/invite': typeof InviteRoute
   '/profile': typeof ProfileRoute
   '/promotion': typeof PromotionRoute
+  '/providers': typeof ProvidersRoute
   '/rewards': typeof RewardsRoute
   '/security': typeof SecurityRoute
   '/support': typeof SupportRoute
@@ -271,6 +288,7 @@ export interface FileRoutesById {
   '/admin/players': typeof AdminPlayersRoute
   '/admin/plays': typeof AdminPlaysRoute
   '/admin/promos': typeof AdminPromosRoute
+  '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/turnover': typeof AdminTurnoverRoute
@@ -292,6 +310,7 @@ export interface FileRouteTypes {
     | '/invite'
     | '/profile'
     | '/promotion'
+    | '/providers'
     | '/rewards'
     | '/security'
     | '/support'
@@ -304,6 +323,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
     | '/admin/turnover'
@@ -322,6 +342,7 @@ export interface FileRouteTypes {
     | '/invite'
     | '/profile'
     | '/promotion'
+    | '/providers'
     | '/rewards'
     | '/security'
     | '/support'
@@ -334,6 +355,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
     | '/admin/turnover'
@@ -353,6 +375,7 @@ export interface FileRouteTypes {
     | '/invite'
     | '/profile'
     | '/promotion'
+    | '/providers'
     | '/rewards'
     | '/security'
     | '/support'
@@ -365,6 +388,7 @@ export interface FileRouteTypes {
     | '/admin/players'
     | '/admin/plays'
     | '/admin/promos'
+    | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
     | '/admin/turnover'
@@ -385,6 +409,7 @@ export interface RootRouteChildren {
   InviteRoute: typeof InviteRoute
   ProfileRoute: typeof ProfileRoute
   PromotionRoute: typeof PromotionRoute
+  ProvidersRoute: typeof ProvidersRoute
   RewardsRoute: typeof RewardsRoute
   SecurityRoute: typeof SecurityRoute
   SupportRoute: typeof SupportRoute
@@ -471,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/promotion'
       fullPath: '/promotion'
       preLoaderRoute: typeof PromotionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/providers': {
+      id: '/providers'
+      path: '/providers'
+      fullPath: '/providers'
+      preLoaderRoute: typeof ProvidersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rewards': {
@@ -564,6 +596,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPromosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/providers': {
+      id: '/admin/providers'
+      path: '/providers'
+      fullPath: '/admin/providers'
+      preLoaderRoute: typeof AdminProvidersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/requests': {
       id: '/admin/requests'
       path: '/requests'
@@ -609,6 +648,7 @@ interface AdminRouteChildren {
   AdminPlayersRoute: typeof AdminPlayersRoute
   AdminPlaysRoute: typeof AdminPlaysRoute
   AdminPromosRoute: typeof AdminPromosRoute
+  AdminProvidersRoute: typeof AdminProvidersRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTurnoverRoute: typeof AdminTurnoverRoute
@@ -623,6 +663,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPlayersRoute: AdminPlayersRoute,
   AdminPlaysRoute: AdminPlaysRoute,
   AdminPromosRoute: AdminPromosRoute,
+  AdminProvidersRoute: AdminProvidersRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminTurnoverRoute: AdminTurnoverRoute,
@@ -644,6 +685,7 @@ const rootRouteChildren: RootRouteChildren = {
   InviteRoute: InviteRoute,
   ProfileRoute: ProfileRoute,
   PromotionRoute: PromotionRoute,
+  ProvidersRoute: ProvidersRoute,
   RewardsRoute: RewardsRoute,
   SecurityRoute: SecurityRoute,
   SupportRoute: SupportRoute,

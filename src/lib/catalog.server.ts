@@ -11,6 +11,7 @@ import {
 } from "./bigbang.server";
 import { authParts, fillTemplate, getPath, joinUrl } from "./custom-api";
 import { BUILTIN_SOURCE, parseGameKey, toGameType, type Game, type Provider } from "./game-types";
+import { applyProviderSettings, isProviderHidden, type ProviderSetting } from "./provider-settings";
 
 export type ApiRow = Tables<"game_apis">;
 type GameFlag = { hidden: boolean; featured: boolean };
@@ -19,7 +20,12 @@ const CONFIG_TTL_MS = 60 * 1000;
 const CATALOG_TTL_MS = 30 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 20 * 1000;
 
-let configCache: { at: number; apis: ApiRow[]; flags: Map<string, GameFlag> } | null = null;
+let configCache: {
+  at: number;
+  apis: ApiRow[];
+  flags: Map<string, GameFlag>;
+  providerSettings: Map<string, ProviderSetting>;
+} | null = null;
 const catalogCache = new Map<string, { stamp: string; at: number; games: Game[]; providers: Provider[] }>();
 const inflight = new Map<string, Promise<{ games: Game[]; providers: Provider[] }>>();
 
@@ -42,17 +48,33 @@ export function clearCatalogCaches() {
 
 async function loadConfig() {
   if (configCache && Date.now() - configCache.at < CONFIG_TTL_MS) return configCache;
-  const [apis, flags] = await Promise.all([
+  const [apis, flags, providers] = await Promise.all([
     supabaseAdmin.from("game_apis").select("*").order("sort_order").order("created_at"),
     supabaseAdmin.from("game_settings").select("game_key, hidden, featured"),
+    supabaseAdmin.from("provider_settings").select("provider_slug, logo_url, hidden, featured, sort_order"),
   ]);
   if (apis.error) {
     console.error("Could not load game APIs, using BigBang only:", apis.error.message);
-    return { at: Date.now(), apis: [FALLBACK_BIGBANG], flags: new Map<string, GameFlag>() };
+    return {
+      at: Date.now(),
+      apis: [FALLBACK_BIGBANG],
+      flags: new Map<string, GameFlag>(),
+      providerSettings: new Map<string, ProviderSetting>(),
+    };
   }
   const map = new Map<string, GameFlag>();
   for (const f of flags.data ?? []) map.set(f.game_key, { hidden: f.hidden, featured: f.featured });
-  configCache = { at: Date.now(), apis: apis.data, flags: map };
+  const providerSettings = new Map<string, ProviderSetting>();
+  if (providers.error) console.error("Could not load provider settings:", providers.error.message);
+  for (const p of providers.data ?? []) {
+    providerSettings.set(p.provider_slug, {
+      logo_url: p.logo_url,
+      hidden: p.hidden,
+      featured: p.featured,
+      sort_order: p.sort_order,
+    });
+  }
+  configCache = { at: Date.now(), apis: apis.data, flags: map, providerSettings };
   return configCache;
 }
 
@@ -186,22 +208,20 @@ export async function getCatalog(opts: { includeHidden?: boolean } = {}): Promis
     if (r.status !== "fulfilled") continue;
     for (const g of r.value.games) {
       const f = cfg.flags.get(g.id);
-      if (f?.hidden && !opts.includeHidden) continue;
+      if (!opts.includeHidden && (f?.hidden || isProviderHidden(cfg.providerSettings, g.category))) continue;
       out.push(f ? { ...g, hidden: f.hidden, featured: f.featured } : g);
     }
   }
   return out;
 }
 
-export async function getProviders(): Promise<Provider[]> {
-  const { results } = await enabledCatalogs();
-  const seen = new Set<string>();
-  const out: Provider[] = [];
+export async function getProviders(opts: { includeHidden?: boolean } = {}): Promise<Provider[]> {
+  const { cfg, results } = await enabledCatalogs();
+  const providers: Provider[] = [];
   for (const r of results) {
-    if (r.status !== "fulfilled") continue;
-    for (const p of r.value.providers) if (!seen.has(p.slug) && (seen.add(p.slug), true)) out.push(p);
+    if (r.status === "fulfilled") providers.push(...r.value.providers);
   }
-  return out.sort((a, b) => b.games - a.games);
+  return applyProviderSettings(providers, cfg.providerSettings, opts.includeHidden);
 }
 
 export async function launchByKey(
@@ -218,6 +238,8 @@ export async function launchByKey(
   const { games } = await apiCatalog(row);
   const game = games.find((g) => g.id === key);
   if (!game) throw new GameApiError(404, "Game not found");
+  if (isProviderHidden(cfg.providerSettings, game.category))
+    throw new GameApiError(404, "This game is not available right now");
 
   const url = await launchOnRow(row, parsed.rawId, language, userId);
   return { url, game };

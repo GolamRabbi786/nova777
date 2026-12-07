@@ -16,7 +16,17 @@ export type Game = {
   hidden?: boolean;
 };
 
-export type Provider = { slug: string; name: string; logo: string | null; games: number };
+export type Provider = {
+  slug: string;
+  name: string;
+  logo: string | null;
+  games: number;
+  hidden?: boolean;
+  featured?: boolean;
+  sortOrder?: number;
+  /** Admin-entered URL; null means the API's own logo is used. */
+  logoOverride?: string | null;
+};
 
 export type GameQuery = {
   section?: "hot" | "new" | "all";

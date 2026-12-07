@@ -426,6 +426,37 @@ export type Database = {
         }
         Relationships: []
       }
+      provider_settings: {
+        Row: {
+          created_at: string
+          featured: boolean
+          hidden: boolean
+          logo_url: string | null
+          provider_slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          featured?: boolean
+          hidden?: boolean
+          logo_url?: string | null
+          provider_slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          featured?: boolean
+          hidden?: boolean
+          logo_url?: string | null
+          provider_slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           checkin_base: number

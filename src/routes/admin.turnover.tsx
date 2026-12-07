@@ -91,14 +91,14 @@ function TurnoverPage() {
           </Button>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-5 border-y border-border py-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           { label: "Virtual deposits", value: totals.deposits },
           { label: "Withdrawal holds", value: totals.holds },
           { label: "Refunded coins", value: totals.refunds },
           { label: "Total coin movement", value: totals.movement },
         ].map((item) => (
-          <div key={item.label} className="min-w-0">
+          <div key={item.label} className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-card">
             <p className="text-xs text-muted-foreground">{item.label}</p>
             <p className="mt-2 break-all text-xl font-bold text-info">{formatCoins(item.value)}</p>
           </div>

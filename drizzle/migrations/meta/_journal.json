@@ -43,6 +43,13 @@
       "when": 1796351044034,
       "tag": "0005_create_virtual_coin_withdraw_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796626037552,
+      "tag": "0006_create_provider_settings",
+      "breakpoints": true
     }
   ]
 }
