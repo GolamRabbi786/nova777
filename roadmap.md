@@ -16,8 +16,8 @@
 - [x] Redesign deposit/withdraw transaction records with totals.
 - [x] Add admin per-game launch stats and per-player coin turnover page.
 - [x] Test history summaries and admin turnover.
-- [ ] Build searchable all-provider directory with real logos and provider game grids.
-- [ ] Add admin provider visibility, featured, ordering and logo controls.
-- [ ] Polish player/admin game and coin history without inventing round outcomes.
-- [ ] Test provider controls, navigation, permissions and responsive layouts.
+- [x] Build searchable all-provider directory with real logos and provider game grids.
+- [x] Add admin provider visibility, featured, ordering and logo controls.
+- [x] Polish player/admin game and coin history without inventing round outcomes.
+- [x] Test provider controls, navigation, permissions and responsive layouts.
 - [ ] Show actual rounds, wins, losses and wager turnover — blocked: current demo launches provide no verified round/result feed.

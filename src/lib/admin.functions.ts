@@ -230,7 +230,7 @@ export const adminListProviders = createServerFn({ method: "GET" })
 
 const providerSchema = z.object({
   slug: z.string().trim().min(1).max(80),
-  logo_url: z.string().trim().max(1000).nullable().refine((url) => !url || /^https:\/\//i.test(url), "Logo must use an https:// address"),
+  logo_url: z.string().trim().max(1000).url("Enter a valid logo address").nullable().refine((url) => !url || /^https:\/\//i.test(url), "Logo must use an https:// address"),
   hidden: z.boolean(),
   featured: z.boolean(),
   sort_order: z.number().int().min(-1000).max(1000),
