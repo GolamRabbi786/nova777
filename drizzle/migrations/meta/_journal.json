@@ -50,6 +50,13 @@
       "when": 1796626037552,
       "tag": "0006_create_provider_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796716418446,
+      "tag": "0007_create_support_messaging",
+      "breakpoints": true
     }
   ]
 }

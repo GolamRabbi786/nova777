@@ -506,6 +506,88 @@ export type Database = {
         }
         Relationships: []
       }
+      support_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_conversations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          read_at: string | null
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "support_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "support_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -591,6 +673,10 @@ export type Database = {
         Args: { _make_admin: boolean; _user: string }
         Returns: undefined
       }
+      admin_set_support_status: {
+        Args: { _conversation_id: string; _status: string }
+        Returns: undefined
+      }
       admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_update_player: {
         Args: { _blocked: boolean; _note: string; _user: string; _vip: number }
@@ -599,12 +685,20 @@ export type Database = {
       admin_user_id_by_email: { Args: { _email: string }; Returns: string }
       claim_free_coins: { Args: { _amount: number }; Returns: number }
       daily_checkin: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_or_create_support_conversation: {
+        Args: { _subject?: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      mark_support_messages_read: {
+        Args: { _conversation_id: string }
+        Returns: number
       }
       my_invite_count: { Args: Record<PropertyKey, never>; Returns: number }
       redeem_promo: { Args: { _code: string }; Returns: number }
@@ -615,6 +709,23 @@ export type Database = {
       request_virtual_coins: {
         Args: { _amount: number; _note?: string }
         Returns: string
+      }
+      send_support_message: {
+        Args: { _body: string; _conversation_id: string }
+        Returns: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          read_at: string | null
+          sender_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "support_messages"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {

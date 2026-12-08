@@ -37,6 +37,7 @@ import { Route as AdminPromosRouteImport } from './routes/admin.promos'
 import { Route as AdminProvidersRouteImport } from './routes/admin.providers'
 import { Route as AdminRequestsRouteImport } from './routes/admin.requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminSupportRouteImport } from './routes/admin.support'
 import { Route as AdminTurnoverRouteImport } from './routes/admin.turnover'
 import { Route as AdminWithdrawalsRouteImport } from './routes/admin.withdrawals'
 import { Route as PlayGameIdRouteImport } from './routes/play.$gameId'
@@ -181,6 +182,11 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSupportRoute = AdminSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminTurnoverRoute = AdminTurnoverRouteImport.update({
   id: '/turnover',
   path: '/turnover',
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/support': typeof AdminSupportRoute
   '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
@@ -257,6 +264,7 @@ export interface FileRoutesByTo {
   '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/support': typeof AdminSupportRoute
   '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/admin/providers': typeof AdminProvidersRoute
   '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/admin/support': typeof AdminSupportRoute
   '/admin/turnover': typeof AdminTurnoverRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
   '/play/$gameId': typeof PlayGameIdRoute
@@ -326,6 +335,7 @@ export interface FileRouteTypes {
     | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/support'
     | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
@@ -358,6 +368,7 @@ export interface FileRouteTypes {
     | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/support'
     | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | '/admin/providers'
     | '/admin/requests'
     | '/admin/settings'
+    | '/admin/support'
     | '/admin/turnover'
     | '/admin/withdrawals'
     | '/play/$gameId'
@@ -617,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/support': {
+      id: '/admin/support'
+      path: '/support'
+      fullPath: '/admin/support'
+      preLoaderRoute: typeof AdminSupportRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/turnover': {
       id: '/admin/turnover'
       path: '/turnover'
@@ -651,6 +670,7 @@ interface AdminRouteChildren {
   AdminProvidersRoute: typeof AdminProvidersRoute
   AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminSupportRoute: typeof AdminSupportRoute
   AdminTurnoverRoute: typeof AdminTurnoverRoute
   AdminWithdrawalsRoute: typeof AdminWithdrawalsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -666,6 +686,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminProvidersRoute: AdminProvidersRoute,
   AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminSupportRoute: AdminSupportRoute,
   AdminTurnoverRoute: AdminTurnoverRoute,
   AdminWithdrawalsRoute: AdminWithdrawalsRoute,
   AdminIndexRoute: AdminIndexRoute,
