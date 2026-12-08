@@ -1,5 +1,9 @@
 # Current tasks
 
+- [ ] Build secure player support chat with history and WhatsApp contact.
+- [ ] Build admin support inbox with replies, unread states and close/reopen controls.
+- [ ] Test support messaging, access rules, WhatsApp links and responsive layouts.
+
 - [x] Add Nova777 home-screen app metadata and branded icons.
 - [x] Build a public install page with Android and iPhone instructions.
 - [x] Connect Download APP links and verify the install flow.
